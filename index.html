@@ -3139,6 +3139,51 @@ solve()</textarea
         : "—";
       $("pyStatus").textContent = "Python runtime: loads on first run";
 
+      // Make Tab behave like a code editor: insert four spaces instead of moving focus.
+      const pythonEditor = $("code");
+      pythonEditor.addEventListener("keydown", (event) => {
+        if (event.key !== "Tab") return;
+        event.preventDefault();
+        const value = pythonEditor.value;
+        const start = pythonEditor.selectionStart;
+        const end = pythonEditor.selectionEnd;
+        const indent = "    ";
+
+        if (start === end) {
+          const lineStart = value.lastIndexOf("\n", start - 1) + 1;
+          if (event.shiftKey) {
+            const beforeCursor = value.slice(lineStart, start);
+            const remove = beforeCursor.startsWith("\t")
+              ? 1
+              : (beforeCursor.match(/^ {1,4}/) || [""])[0].length;
+            if (remove)
+              pythonEditor.setRangeText(
+                "",
+                lineStart,
+                lineStart + remove,
+                "preserve",
+              );
+          } else {
+            pythonEditor.setRangeText(indent, start, end, "end");
+          }
+          return;
+        }
+
+        const blockStart = value.lastIndexOf("\n", start - 1) + 1;
+        const nextBreak = value.indexOf("\n", end);
+        const blockEnd = nextBreak === -1 ? value.length : nextBreak;
+        const lines = value.slice(blockStart, blockEnd).split("\n");
+        const changed = lines
+          .map((line) => {
+            if (!event.shiftKey) return indent + line;
+            if (line.startsWith("\t")) return line.slice(1);
+            return line.replace(/^ {1,4}/, "");
+          })
+          .join("\n");
+        pythonEditor.setRangeText(changed, blockStart, blockEnd, "select");
+        pythonEditor.setSelectionRange(blockStart, blockStart + changed.length);
+      });
+
       // OpenAI tutor client. The API key is never sent to the browser.
       const tutorHistory = [];
       function tutorMessage(role, text) {
