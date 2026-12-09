@@ -1,0 +1,3265 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>LogicLab — Python Practice</title>
+    <meta
+      name="description"
+      content="Build real Python problem-solving skills with progressive hints, code practice and instant verification."
+    />
+    <style>
+      :root {
+        --bg: #080a12;
+        --panel: #101522;
+        --panel2: #151c2c;
+        --line: #252e43;
+        --text: #edf2ff;
+        --muted: #8d9ab5;
+        --purple: #9b7bff;
+        --cyan: #57d9e8;
+        --green: #63dfaa;
+        --red: #ff788d;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(ellipse at 80% -10%, #25204c 0, transparent 34%),
+          radial-gradient(ellipse at 0% 40%, #102b3c 0, transparent 28%),
+          var(--bg);
+        color: var(--text);
+        font:
+          14px/1.5 Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          sans-serif;
+      }
+      button,
+      textarea,
+      select {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+        border: 1px solid var(--line);
+        background: #1a2234;
+        color: var(--text);
+        border-radius: 10px;
+        padding: 9px 13px;
+        transition: 0.18s;
+      }
+      button:hover {
+        border-color: var(--purple);
+        transform: translateY(-1px);
+      }
+      button.primary {
+        background: linear-gradient(110deg, #7555e8, #3c9eb5);
+        border: 0;
+        font-weight: 700;
+      }
+      .app {
+        max-width: 1440px;
+        margin: auto;
+        padding: 22px;
+      }
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 24px;
+      }
+      .brand {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .logo {
+        width: 42px;
+        height: 42px;
+        border-radius: 13px;
+        background: linear-gradient(135deg, #9b7bff, #40d5df);
+        display: grid;
+        place-items: center;
+        color: #080a12;
+        font-weight: 900;
+        font-size: 20px;
+        box-shadow: 0 0 28px #8a6cff55;
+      }
+      .brand b {
+        font-size: 18px;
+        letter-spacing: 0.4px;
+      }
+      .brand small {
+        display: block;
+        color: var(--muted);
+        font-size: 11px;
+        letter-spacing: 2px;
+      }
+      .topright {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: var(--muted);
+      }
+      .pill {
+        border: 1px solid var(--line);
+        border-radius: 30px;
+        padding: 7px 12px;
+        background: #101522;
+      }
+      .hero {
+        padding: 26px 28px;
+        border: 1px solid #343653;
+        border-radius: 20px;
+        background: linear-gradient(110deg, #17172cdd, #101c2add);
+        position: relative;
+        overflow: hidden;
+        margin-bottom: 20px;
+      }
+      .hero:after {
+        content: "{}";
+        position: absolute;
+        right: 6%;
+        top: -34px;
+        font-size: 170px;
+        font-weight: 900;
+        color: #a18aff0c;
+      }
+      .eyebrow {
+        color: var(--cyan);
+        font-size: 11px;
+        letter-spacing: 2px;
+        font-weight: 800;
+      }
+      .hero h1 {
+        font-size: clamp(27px, 4vw, 42px);
+        line-height: 1.1;
+        margin: 9px 0;
+      }
+      .hero p {
+        color: var(--muted);
+        max-width: 650px;
+        margin: 0;
+      }
+      .stats {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 20px;
+      }
+      .stat {
+        background: #ffffff08;
+        border: 1px solid #ffffff12;
+        padding: 9px 13px;
+        border-radius: 12px;
+        min-width: 110px;
+      }
+      .stat strong {
+        display: block;
+        font-size: 19px;
+      }
+      .stat span {
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 270px minmax(300px, 1fr) minmax(350px, 1.08fr);
+        gap: 16px;
+        align-items: start;
+      }
+      .panel {
+        background: linear-gradient(160deg, #121827f5, #0e1420f5);
+        border: 1px solid var(--line);
+        border-radius: 17px;
+        overflow: hidden;
+      }
+      .panelhead {
+        padding: 16px 17px;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .panelhead h2,
+      .panelhead h3 {
+        margin: 0;
+        font-size: 14px;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .sidebar {
+        padding: 14px;
+      }
+      .search {
+        width: 100%;
+        background: #0b111c;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 10px 12px;
+        color: var(--text);
+        outline: none;
+        margin-bottom: 13px;
+      }
+      .filters {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+      }
+      .filters button {
+        font-size: 11px;
+        padding: 6px 9px;
+        color: var(--muted);
+      }
+      .filters button.active {
+        color: white;
+        border-color: var(--purple);
+        background: #7555e822;
+      }
+      .cat {
+        color: #7888a8;
+        font-size: 10px;
+        letter-spacing: 1.5px;
+        font-weight: 800;
+        margin: 15px 4px 7px;
+      }
+      .qitem {
+        padding: 10px;
+        border-radius: 10px;
+        display: flex;
+        justify-content: space-between;
+        gap: 7px;
+        cursor: pointer;
+        color: #bdc7dc;
+        margin: 3px 0;
+        border: 1px solid transparent;
+      }
+      .qitem:hover {
+        background: #ffffff08;
+      }
+      .qitem.active {
+        background: #8e70ff18;
+        border-color: #8e70ff55;
+        color: white;
+      }
+      .qitem.done:after {
+        content: "✓";
+        color: var(--green);
+      }
+      .level {
+        font-size: 10px;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .content {
+        padding: 20px;
+      }
+      .crumb {
+        font-size: 11px;
+        color: var(--cyan);
+        letter-spacing: 1px;
+        font-weight: 800;
+      }
+      .content h2 {
+        font-size: 25px;
+        margin: 8px 0;
+      }
+      .desc {
+        color: #aeb9cf;
+        font-size: 14px;
+      }
+      .tagrow {
+        display: flex;
+        gap: 7px;
+        flex-wrap: wrap;
+        margin: 14px 0;
+      }
+      .tag {
+        border: 1px solid var(--line);
+        padding: 5px 9px;
+        border-radius: 20px;
+        font-size: 11px;
+        color: #b3bfd4;
+      }
+      .section {
+        border-top: 1px solid var(--line);
+        padding-top: 15px;
+        margin-top: 17px;
+      }
+      .section h3 {
+        font-size: 13px;
+        margin: 0 0 9px;
+      }
+      .hintbox {
+        background: #151c2d;
+        border: 1px solid #34365c;
+        padding: 12px;
+        border-radius: 11px;
+        color: #cbd3e5;
+        margin-top: 9px;
+      }
+      .hintbox strong {
+        color: #c1adff;
+      }
+      .solution {
+        background: #10251f;
+        border: 1px solid #255340;
+        padding: 13px;
+        border-radius: 11px;
+        margin-top: 10px;
+      }
+      .codewrap {
+        padding: 14px;
+      }
+      .editorhead {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+      }
+      .editorhead span {
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .editor {
+        width: 100%;
+        min-height: 320px;
+        resize: vertical;
+        background: #090e18;
+        border: 1px solid #29334a;
+        border-radius: 12px;
+        color: #d8e5ff;
+        padding: 15px;
+        font:
+          13px/1.65 "SFMono-Regular",
+          Consolas,
+          monospace;
+        outline: none;
+        tab-size: 4;
+      }
+      .editor:focus {
+        border-color: #8065e9;
+      }
+      .actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin: 11px 0;
+      }
+      .output {
+        min-height: 110px;
+        background: #090e18;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 13px;
+        color: #b7c5dc;
+        font:
+          12px/1.6 "SFMono-Regular",
+          Consolas,
+          monospace;
+        white-space: pre-wrap;
+      }
+      .output.good {
+        border-color: #34795b;
+        color: #80e6b6;
+      }
+      .output.bad {
+        border-color: #854354;
+        color: #ff9aaa;
+      }
+      .progress {
+        height: 6px;
+        background: #242c3d;
+        border-radius: 10px;
+        overflow: hidden;
+        margin-top: 8px;
+      }
+      .progress i {
+        display: block;
+        height: 100%;
+        background: linear-gradient(90deg, var(--purple), var(--cyan));
+        width: 0;
+      }
+      .empty {
+        color: var(--muted);
+        padding: 20px;
+        text-align: center;
+      }
+      .foot {
+        color: #63718d;
+        text-align: center;
+        font-size: 11px;
+        margin: 18px;
+      }
+      .modalnote {
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 8px;
+      }
+      @media (max-width: 1050px) {
+        .layout {
+          grid-template-columns: 240px 1fr;
+        }
+        .right {
+          grid-column: 2;
+        }
+        .left {
+          grid-row: span 2;
+        }
+      }
+      @media (max-width: 700px) {
+        .app {
+          padding: 12px;
+        }
+        .topright .pill {
+          display: none;
+        }
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        .left,
+        .right {
+          grid-column: auto;
+          grid-row: auto;
+        }
+        .sidebar {
+          max-height: 330px;
+          overflow: auto;
+        }
+        .hero {
+          padding: 20px;
+        }
+        .hero:after {
+          display: none;
+        }
+        .editor {
+          min-height: 260px;
+        }
+      }
+
+      .ai-tutor {
+        margin: 18px 0 0;
+        border: 1px solid #343653;
+        border-radius: 17px;
+        background: linear-gradient(145deg, #15182a, #101827);
+        overflow: hidden;
+      }
+      .ai-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 16px 18px;
+        border-bottom: 1px solid var(--line);
+      }
+      .ai-head h2 {
+        font-size: 15px;
+        margin: 0;
+      }
+      .ai-head p {
+        margin: 3px 0 0;
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .ai-badge {
+        border: 1px solid #3a8069;
+        color: #83e8b9;
+        background: #143126;
+        padding: 5px 9px;
+        border-radius: 30px;
+        font-size: 10px;
+        white-space: nowrap;
+      }
+      .ai-body {
+        padding: 16px 18px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 280px;
+        gap: 15px;
+      }
+      .ai-chat {
+        min-height: 230px;
+        max-height: 390px;
+        overflow: auto;
+        background: #090e18;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 13px;
+      }
+      .ai-msg {
+        padding: 10px 12px;
+        border-radius: 11px;
+        margin: 0 0 10px;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        line-height: 1.55;
+      }
+      .ai-msg.assistant {
+        background: #171e30;
+        border: 1px solid #303b55;
+        color: #e2eaff;
+      }
+      .ai-msg.user {
+        background: #292143;
+        border: 1px solid #51417e;
+        color: #eee8ff;
+        margin-left: 8%;
+      }
+      .ai-compose textarea {
+        width: 100%;
+        min-height: 82px;
+        resize: vertical;
+        background: #090e18;
+        border: 1px solid #29334a;
+        border-radius: 10px;
+        color: var(--text);
+        padding: 11px;
+        outline: none;
+      }
+      .ai-actions {
+        display: flex;
+        gap: 7px;
+        flex-wrap: wrap;
+        margin-top: 8px;
+      }
+      .ai-actions button {
+        font-size: 11px;
+      }
+      .ai-side {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 13px;
+        background: #0d1421;
+      }
+      .ai-side h3 {
+        margin: 0 0 8px;
+        font-size: 12px;
+      }
+      .ai-side p {
+        font-size: 11px;
+        color: var(--muted);
+        line-height: 1.55;
+        margin: 0 0 10px;
+      }
+      .ai-side select {
+        width: 100%;
+        background: #090e18;
+        color: var(--text);
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        padding: 9px;
+      }
+      .ai-footnote {
+        font-size: 10px;
+        color: #71809d;
+        margin-top: 9px;
+      }
+      @media (max-width: 760px) {
+        .ai-body {
+          grid-template-columns: 1fr;
+        }
+        .ai-side {
+          order: -1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <header class="top">
+        <div class="brand">
+          <div class="logo">λ</div>
+          <div>
+            <b>LOGIC<span style="color: var(--cyan)">LAB</span></b
+            ><small>PYTHON THINKING ENGINE</small>
+          </div>
+        </div>
+        <div class="topright">
+          <span class="pill">● Learning mode</span
+          ><span id="pyStatus">Python runtime: loading…</span>
+        </div>
+      </header>
+      <section class="hero">
+        <div class="eyebrow">YOUR DAILY LOGIC WORKOUT</div>
+        <h1>
+          Think in problems.<br /><span style="color: #a994ff"
+            >Code with confidence.</span
+          >
+        </h1>
+        <p>
+          Practice the kind of Python problems that build real programming
+          instincts. Get a nudge when stuck, test your own solution, and reveal
+          the explanation only when you're ready.
+        </p>
+        <div class="stats">
+          <div class="stat">
+            <strong id="solvedCount">0</strong><span>PROBLEMS SOLVED</span>
+          </div>
+          <div class="stat">
+            <strong id="totalCount">80</strong><span>IN THE LAB</span>
+          </div>
+          <div class="stat">
+            <strong id="accuracy">—</strong><span>ACCURACY</span>
+          </div>
+          <div class="stat">
+            <strong id="streak">0</strong><span>HINTS REVEALED</span>
+          </div>
+        </div>
+      </section>
+      <div class="layout">
+        <aside class="panel left">
+          <div class="panelhead">
+            <h3>Problem library</h3>
+            <span class="muted" id="shownCount">80 tasks</span>
+          </div>
+          <div class="sidebar">
+            <input
+              id="search"
+              class="search"
+              placeholder="⌕  Find a challenge…"
+            />
+            <div class="filters" id="filters">
+              <button class="active" data-level="All">All</button
+              ><button data-level="Beginner">Beginner</button
+              ><button data-level="Intermediate">Intermediate</button
+              ><button data-level="Advanced">Advanced</button>
+            </div>
+            <div id="questionList"></div>
+          </div>
+        </aside>
+        <main class="panel">
+          <div class="panelhead">
+            <h2>Challenge brief</h2>
+            <span class="level" id="difficulty">BEGINNER</span>
+          </div>
+          <div class="content" id="brief"></div>
+        </main>
+        <section class="panel right">
+          <div class="panelhead">
+            <h3>Code workspace</h3>
+            <span class="muted">main.py</span>
+          </div>
+          <div class="codewrap">
+            <div
+              class="section"
+              style="
+                border: 1px solid #34365c;
+                background: #111a2a;
+                padding: 13px;
+                border-radius: 12px;
+                margin: 0 0 14px;
+              "
+            >
+              <h3>THINK FIRST · 3 SMALL STEPS</h3>
+              <p class="desc" style="margin: 4px 0 10px">
+                Before coding, write your plan in plain English. You do not need
+                perfect wording.
+              </p>
+              <label
+                class="muted"
+                for="understand"
+                style="display: block; margin: 7px 0 4px"
+                >1. What is the question asking?</label
+              >
+              <textarea
+                id="understand"
+                class="search"
+                style="min-height: 48px; resize: vertical; margin: 0"
+                placeholder="In my own words..."
+              ></textarea>
+              <label
+                class="muted"
+                for="plan"
+                style="display: block; margin: 7px 0 4px"
+                >2. What steps will solve it?</label
+              >
+              <textarea
+                id="plan"
+                class="search"
+                style="min-height: 60px; resize: vertical; margin: 0"
+                placeholder="Step 1... Step 2... Step 3..."
+              ></textarea>
+              <label
+                class="muted"
+                for="edge"
+                style="display: block; margin: 7px 0 4px"
+                >3. What special cases should I test?</label
+              >
+              <textarea
+                id="edge"
+                class="search"
+                style="min-height: 48px; resize: vertical; margin: 0"
+                placeholder="For example: zero, negative values, empty input..."
+              ></textarea>
+            </div>
+            <div class="editorhead">
+              <span>WRITE YOUR PYTHON SOLUTION</span
+              ><button id="resetBtn">↺ Reset</button>
+            </div>
+            <textarea
+              id="code"
+              class="editor"
+              spellcheck="false"
+              aria-label="Python code editor"
+            >
+# Write your solution here
+
+def solve():
+    pass
+
+solve()</textarea
+            >
+            <div class="actions">
+              <button class="primary" id="runBtn">▶ Run & verify tests</button
+              ><button id="customRunBtn">▷ Run with my input</button
+              ><button id="hintBtn">✦ Get a hint</button
+              ><button id="solutionBtn">View solution</button>
+            </div>
+            <div class="section" style="margin-top: 12px">
+              <label
+                for="customInput"
+                class="muted"
+                style="display: block; margin-bottom: 7px"
+                >TRY YOUR OWN INPUT</label
+              >
+              <textarea
+                id="customInput"
+                class="search"
+                style="min-height: 70px; resize: vertical; margin: 0"
+                placeholder="Type input exactly as the problem expects. For multiple lines, press Enter."
+              ></textarea>
+            </div>
+            <div class="editorhead" style="margin-top: 14px">
+              <span>OUTPUT / TEST RESULTS</span
+              ><button id="clearBtn">Clear</button>
+            </div>
+            <div class="output" id="output">
+              Your program output and test results will appear here. Tip: Read
+              the examples, then write a solution that handles more than just
+              the sample input.
+            </div>
+            <div class="modalnote">
+              Python runs in an isolated browser worker. The runtime downloads
+              only when you first run code; an internet connection is required.
+              Each test has a 7-second time limit.
+            </div>
+          </div>
+        </section>
+      </div>
+      <section class="ai-tutor" aria-label="AI Python tutor">
+        <div class="ai-head">
+          <div>
+            <h2>✦ LogicLab AI Tutor</h2>
+            <p>
+              Ask why your code fails, request a hint, or get your algorithm
+              reviewed.
+            </p>
+          </div>
+          <span class="ai-badge">OPENAI-POWERED · SERVER CONNECTED</span>
+        </div>
+        <div class="ai-body">
+          <div>
+            <div id="aiChat" class="ai-chat" aria-live="polite">
+              <div class="ai-msg assistant">
+                Hi! I’m your Python learning tutor. I’ll help you reason through
+                the current challenge. I’ll start with hints and explanations
+                rather than dumping the full solution.
+              </div>
+            </div>
+            <div class="ai-compose" style="margin-top: 10px">
+              <textarea
+                id="aiQuestion"
+                placeholder="Ask about your approach, an error, a Python concept, or what to try next…"
+              ></textarea>
+              <div class="ai-actions">
+                <button class="primary" id="aiSend">Ask tutor ↗</button>
+                <button id="aiHint">Give me a hint</button>
+                <button id="aiDebug">Debug my code</button>
+                <button id="aiReview">Review my logic</button>
+                <button id="aiClear">Clear chat</button>
+              </div>
+            </div>
+            <div class="ai-footnote">
+              Do not enter passwords, personal details, or private information.
+              AI responses can be wrong—run your code and verify the reasoning.
+            </div>
+          </div>
+          <aside class="ai-side">
+            <h3>TUTOR STYLE</h3>
+            <select id="aiMode">
+              <option value="socratic">
+                Socratic — ask me guiding questions
+              </option>
+              <option value="simple">
+                Simple explanation — beginner friendly
+              </option>
+              <option value="debug">Debug — focus on errors</option>
+              <option value="review">Code review — logic and edge cases</option>
+            </select>
+            <h3 style="margin-top: 16px">CURRENT CHALLENGE</h3>
+            <p id="aiCurrentChallenge">Even or odd</p>
+            <p>
+              The tutor receives the selected challenge, your current editor
+              code, recent output, and the conversation in this chat. It does
+              not get access to your files or other browser data.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <div class="foot">
+        LOGICLAB • Learn the thinking, not just the syntax. Your progress is
+        saved in this browser.
+      </div>
+    </div>
+    <script>
+      const questions = [
+        {
+          id: 1,
+          cat: "Number logic",
+          title: "Even or odd",
+          level: "Beginner",
+          time: "5 min",
+          prompt: "Given an integer n, determine whether it is even or odd.",
+          input: "One integer n.",
+          output: "Print Even if n is divisible by 2; otherwise print Odd.",
+          examples: "Input: 17  →  Output: Odd\nInput: 24  →  Output: Even",
+          hints: [
+            "Think about what remainder is left when a number is divided by 2.",
+            "The modulo operator (%) gives the remainder.",
+            "Check whether n % 2 equals 0.",
+          ],
+          solution:
+            'n = int(input())\nif n % 2 == 0:\n    print("Even")\nelse:\n    print("Odd")',
+          tests: [
+            ["17", "Odd"],
+            ["24", "Even"],
+            ["0", "Even"],
+            ["-3", "Odd"],
+          ],
+        },
+        {
+          id: 2,
+          cat: "Number logic",
+          title: "Sum of digits",
+          level: "Beginner",
+          time: "8 min",
+          prompt:
+            "Given a positive integer, calculate the sum of its digits without converting it to a string.",
+          input: "One positive integer n.",
+          output: "Print the sum of all digits.",
+          examples: "Input: 482  →  Output: 14\nInput: 9001  →  Output: 10",
+          hints: [
+            "You can repeatedly take the last digit, add it, then remove it.",
+            "Use % 10 to get the last digit and // 10 to remove it.",
+            "Repeat while n is greater than 0.",
+          ],
+          solution:
+            "n = int(input())\ntotal = 0\nwhile n > 0:\n    digit = n % 10\n    total += digit\n    n //= 10\nprint(total)",
+          tests: [
+            ["482", "14"],
+            ["9001", "10"],
+            ["7", "7"],
+            ["12345", "15"],
+          ],
+        },
+        {
+          id: 3,
+          cat: "Number logic",
+          title: "Reverse a number",
+          level: "Beginner",
+          time: "10 min",
+          prompt:
+            "Reverse the digits of a positive integer using arithmetic, not string slicing.",
+          input: "One positive integer n.",
+          output: "Print the reversed number.",
+          examples: "Input: 1204  →  Output: 4021\nInput: 88  →  Output: 88",
+          hints: [
+            "Build a new number one digit at a time.",
+            "The last digit is n % 10. Shift the answer left by multiplying it by 10.",
+            "Use reversed_num = reversed_num * 10 + digit.",
+          ],
+          solution:
+            "n = int(input())\nreversed_num = 0\nwhile n > 0:\n    digit = n % 10\n    reversed_num = reversed_num * 10 + digit\n    n //= 10\nprint(reversed_num)",
+          tests: [
+            ["1204", "4021"],
+            ["88", "88"],
+            ["54321", "12345"],
+          ],
+        },
+        {
+          id: 4,
+          cat: "Number logic",
+          title: "Palindrome number",
+          level: "Beginner",
+          time: "10 min",
+          prompt:
+            "Check whether a non-negative integer reads the same forward and backward.",
+          input: "One non-negative integer n.",
+          output: "Print Yes if it is a palindrome, otherwise No.",
+          examples: "Input: 1221  →  Output: Yes\nInput: 123  →  Output: No",
+          hints: [
+            "A palindrome is equal to its reverse.",
+            "Create a reversed copy using a loop.",
+            "Compare the reversed value with the original value.",
+          ],
+          solution:
+            'n = int(input())\noriginal = n\nrev = 0\nwhile n > 0:\n    rev = rev * 10 + n % 10\n    n //= 10\nprint("Yes" if original == rev else "No")',
+          tests: [
+            ["1221", "Yes"],
+            ["123", "No"],
+            ["0", "Yes"],
+            ["7", "Yes"],
+          ],
+        },
+        {
+          id: 5,
+          cat: "Number logic",
+          title: "Prime number check",
+          level: "Beginner",
+          time: "12 min",
+          prompt:
+            "Determine whether n is a prime number. A prime number has exactly two positive factors.",
+          input: "One integer n.",
+          output: "Print Prime or Not Prime.",
+          examples:
+            "Input: 13  →  Output: Prime\nInput: 21  →  Output: Not Prime",
+          hints: [
+            "Numbers less than 2 are not prime.",
+            "You only need to test possible divisors up to the square root of n.",
+            "If any i from 2 through √n divides n evenly, it is not prime.",
+          ],
+          solution:
+            'n = int(input())\nif n < 2:\n    print("Not Prime")\nelse:\n    is_prime = True\n    for i in range(2, int(n ** 0.5) + 1):\n        if n % i == 0:\n            is_prime = False\n            break\n    print("Prime" if is_prime else "Not Prime")',
+          tests: [
+            ["13", "Prime"],
+            ["21", "Not Prime"],
+            ["1", "Not Prime"],
+            ["2", "Prime"],
+            ["49", "Not Prime"],
+          ],
+        },
+        {
+          id: 6,
+          cat: "Number logic",
+          title: "Armstrong number",
+          level: "Intermediate",
+          time: "15 min",
+          prompt:
+            "Check whether a number is an Armstrong number. For a 3-digit number, the sum of the cubes of its digits equals the number.",
+          input: "One non-negative integer n.",
+          output:
+            "Print Armstrong or Not Armstrong. Use the number of digits as the power.",
+          examples:
+            "Input: 153  →  Output: Armstrong\nInput: 125  →  Output: Not Armstrong",
+          hints: [
+            "Count the digits first.",
+            "Extract each digit using % 10.",
+            "Add digit raised to the number-of-digits power, then compare with the original.",
+          ],
+          solution:
+            'n = int(input())\noriginal = n\npower = len(str(n))\ntotal = 0\nwhile n > 0:\n    digit = n % 10\n    total += digit ** power\n    n //= 10\nif original == 0: total = 0\nprint("Armstrong" if total == original else "Not Armstrong")',
+          tests: [
+            ["153", "Armstrong"],
+            ["125", "Not Armstrong"],
+            ["9474", "Armstrong"],
+            ["0", "Armstrong"],
+          ],
+        },
+        {
+          id: 7,
+          cat: "Loops",
+          title: "Factorial of a number",
+          level: "Beginner",
+          time: "8 min",
+          prompt: "Calculate n! using a loop. Remember that 0! is 1.",
+          input: "One non-negative integer n.",
+          output: "Print the factorial.",
+          examples: "Input: 5  →  Output: 120\nInput: 0  →  Output: 1",
+          hints: [
+            "Factorial means multiplying every integer from 1 through n.",
+            "Start your result at 1, not 0.",
+            "Loop from 1 to n inclusive and multiply the result.",
+          ],
+          solution:
+            "n = int(input())\nresult = 1\nfor i in range(1, n + 1):\n    result *= i\nprint(result)",
+          tests: [
+            ["5", "120"],
+            ["0", "1"],
+            ["1", "1"],
+            ["6", "720"],
+          ],
+        },
+        {
+          id: 8,
+          cat: "Loops",
+          title: "Fibonacci sequence",
+          level: "Beginner",
+          time: "12 min",
+          prompt:
+            "Print the first n terms of the Fibonacci sequence, starting with 0 and 1.",
+          input: "One integer n (n ≥ 0).",
+          output:
+            "Print the terms separated by spaces. For n = 0, print an empty line.",
+          examples: "Input: 6  →  Output: 0 1 1 2 3 5",
+          hints: [
+            "Keep track of the previous two terms.",
+            "After printing a, update both values together: a, b = b, a + b.",
+            "Repeat exactly n times.",
+          ],
+          solution:
+            'n = int(input())\na, b = 0, 1\nterms = []\nfor _ in range(n):\n    terms.append(str(a))\n    a, b = b, a + b\nprint(" ".join(terms))',
+          tests: [
+            ["6", "0 1 1 2 3 5"],
+            ["1", "0"],
+            ["2", "0 1"],
+            ["0", ""],
+          ],
+        },
+        {
+          id: 9,
+          cat: "Loops",
+          title: "Multiplication table",
+          level: "Beginner",
+          time: "7 min",
+          prompt:
+            "Print the multiplication table of n from 1 to 10, one result per line in the format n x i = result.",
+          input: "One integer n.",
+          output: "Print ten lines.",
+          examples: "Input: 3  →  Output starts:\n3 x 1 = 3\n3 x 2 = 6",
+          hints: [
+            "Use a loop that runs ten times.",
+            "The multiplier should go from 1 through 10.",
+            "Format each line using an f-string.",
+          ],
+          solution:
+            'n = int(input())\nfor i in range(1, 11):\n    print(f"{n} x {i} = {n * i}")',
+          tests: [
+            [
+              "3",
+              "3 x 1 = 3\n3 x 2 = 6\n3 x 3 = 9\n3 x 4 = 12\n3 x 5 = 15\n3 x 6 = 18\n3 x 7 = 21\n3 x 8 = 24\n3 x 9 = 27\n3 x 10 = 30",
+            ],
+          ],
+        },
+        {
+          id: 10,
+          cat: "Loops",
+          title: "GCD of two numbers",
+          level: "Intermediate",
+          time: "12 min",
+          prompt:
+            "Find the greatest common divisor (GCD) of two non-negative integers.",
+          input: "Two integers a and b separated by a space.",
+          output: "Print their GCD.",
+          examples: "Input: 18 24  →  Output: 6",
+          hints: [
+            "Use Euclid’s algorithm.",
+            "The GCD does not change when (a, b) becomes (b, a % b).",
+            "Continue until b becomes 0.",
+          ],
+          solution:
+            "a, b = map(int, input().split())\nwhile b:\n    a, b = b, a % b\nprint(a)",
+          tests: [
+            ["18 24", "6"],
+            ["7 13", "1"],
+            ["20 0", "20"],
+          ],
+        },
+        {
+          id: 11,
+          cat: "Patterns",
+          title: "Right triangle pattern",
+          level: "Beginner",
+          time: "8 min",
+          prompt:
+            "Print a right-angled triangle of stars with n rows. Row 1 has one star, row 2 has two, and so on.",
+          input: "One integer n.",
+          output: "Print n rows of stars.",
+          examples: "Input: 4  →  Output:\n*\n**\n***\n****",
+          hints: [
+            "Each row number tells you how many stars to print.",
+            "Use an outer loop for rows.",
+            'Print "*" multiplied by the current row number.',
+          ],
+          solution:
+            'n = int(input())\nfor i in range(1, n + 1):\n    print("*" * i)',
+          tests: [
+            ["4", "*\n**\n***\n****"],
+            ["1", "*"],
+          ],
+        },
+        {
+          id: 12,
+          cat: "Patterns",
+          title: "Number staircase",
+          level: "Beginner",
+          time: "10 min",
+          prompt:
+            "Print a staircase where row i contains the number i repeated i times.",
+          input: "One integer n.",
+          output: "Print n rows.",
+          examples: "Input: 4  →  Output:\n1\n22\n333\n4444",
+          hints: [
+            "The outer loop controls the row number.",
+            "Repeat the current row number as text.",
+            "Use str(i) * i.",
+          ],
+          solution:
+            "n = int(input())\nfor i in range(1, n + 1):\n    print(str(i) * i)",
+          tests: [["4", "1\n22\n333\n4444"]],
+        },
+        {
+          id: 13,
+          cat: "Strings",
+          title: "Count vowels",
+          level: "Beginner",
+          time: "8 min",
+          prompt:
+            "Count the vowels (a, e, i, o, u) in a line of text. Treat uppercase and lowercase letters equally.",
+          input: "One line of text.",
+          output: "Print the vowel count.",
+          examples: "Input: LogicLab  →  Output: 3",
+          hints: [
+            "Make the text lowercase before checking.",
+            "Visit each character in the string.",
+            'Check whether each character belongs to "aeiou".',
+          ],
+          solution:
+            'text = input().lower()\ncount = 0\nfor ch in text:\n    if ch in "aeiou":\n        count += 1\nprint(count)',
+          tests: [
+            ["LogicLab", "3"],
+            ["PYTHON", "1"],
+            ["rhythm", "0"],
+            ["Education", "5"],
+          ],
+        },
+        {
+          id: 14,
+          cat: "Strings",
+          title: "Reverse a string",
+          level: "Beginner",
+          time: "6 min",
+          prompt: "Reverse a given line of text.",
+          input: "One line of text.",
+          output: "Print the reversed text.",
+          examples: "Input: python  →  Output: nohtyp",
+          hints: [
+            "A string can be traversed from the end to the beginning.",
+            "Python also supports slicing with a negative step.",
+            "Try text[::-1].",
+          ],
+          solution: "text = input()\nprint(text[::-1])",
+          tests: [
+            ["python", "nohtyp"],
+            ["level", "level"],
+            ["Logic Lab", "baL cigoL"],
+          ],
+        },
+        {
+          id: 15,
+          cat: "Strings",
+          title: "Character frequency",
+          level: "Intermediate",
+          time: "12 min",
+          prompt:
+            "Given a string and a character, count how many times that character appears. Matching is case-sensitive.",
+          input: "Line 1: text. Line 2: one character.",
+          output: "Print the frequency.",
+          examples: "Input:\nbanana\na  →  Output: 3",
+          hints: [
+            "You need to inspect each character.",
+            "Keep a counter that starts at zero.",
+            "Increase it whenever the current character equals the target.",
+          ],
+          solution:
+            "text = input()\ntarget = input()\ncount = 0\nfor ch in text:\n    if ch == target:\n        count += 1\nprint(count)",
+          tests: [
+            ["banana\na", "3"],
+            ["Hello\nl", "2"],
+            ["abc\nz", "0"],
+          ],
+        },
+        {
+          id: 16,
+          cat: "Strings",
+          title: "Anagram checker",
+          level: "Intermediate",
+          time: "15 min",
+          prompt:
+            "Check whether two strings are anagrams: they contain the same characters with the same frequencies. Ignore spaces and letter case.",
+          input: "Two lines, one string per line.",
+          output: "Print Anagram or Not Anagram.",
+          examples: "Input:\nListen\nSilent  →  Output: Anagram",
+          hints: [
+            "Normalise both strings: lowercase and remove spaces.",
+            "Anagrams have identical character counts.",
+            "Compare sorted versions of both strings.",
+          ],
+          solution:
+            'a = input().replace(" ", "").lower()\nb = input().replace(" ", "").lower()\nprint("Anagram" if sorted(a) == sorted(b) else "Not Anagram")',
+          tests: [
+            ["Listen\nSilent", "Anagram"],
+            ["hello\nworld", "Not Anagram"],
+            ["Dormitory\nDirty room", "Anagram"],
+          ],
+        },
+        {
+          id: 17,
+          cat: "Lists",
+          title: "Find the largest element",
+          level: "Beginner",
+          time: "7 min",
+          prompt: "Find the largest value in a list without using max().",
+          input: "First line: space-separated integers.",
+          output: "Print the largest integer.",
+          examples: "Input: 4 9 2 15 7  →  Output: 15",
+          hints: [
+            "Assume the first element is the largest so far.",
+            "Compare every remaining element with your current answer.",
+            "Update the answer whenever you find a bigger value.",
+          ],
+          solution:
+            "nums = list(map(int, input().split()))\nlargest = nums[0]\nfor num in nums[1:]:\n    if num > largest:\n        largest = num\nprint(largest)",
+          tests: [
+            ["4 9 2 15 7", "15"],
+            ["-8 -2 -11", "-2"],
+            ["5", "5"],
+          ],
+        },
+        {
+          id: 18,
+          cat: "Lists",
+          title: "Second largest distinct",
+          level: "Intermediate",
+          time: "15 min",
+          prompt:
+            "Find the second-largest distinct value in a list. If it does not exist, print None.",
+          input: "One line of space-separated integers.",
+          output: "Print the second-largest distinct value or None.",
+          examples: "Input: 5 1 5 3  →  Output: 3",
+          hints: [
+            "The word distinct means duplicate values count only once.",
+            "One approach is to remove duplicates.",
+            "Sort the unique values and select the second item from the end.",
+          ],
+          solution:
+            'nums = list(map(int, input().split()))\nunique = sorted(set(nums))\nprint(unique[-2] if len(unique) >= 2 else "None")',
+          tests: [
+            ["5 1 5 3", "3"],
+            ["8 8 8", "None"],
+            ["-1 -5 -3", "-3"],
+          ],
+        },
+        {
+          id: 19,
+          cat: "Lists",
+          title: "Remove duplicates, keep order",
+          level: "Intermediate",
+          time: "12 min",
+          prompt:
+            "Remove duplicate values from a list while preserving the original order.",
+          input: "One line of space-separated integers.",
+          output: "Print the remaining values separated by spaces.",
+          examples: "Input: 2 3 2 4 3 5  →  Output: 2 3 4 5",
+          hints: [
+            "A set can help you remember what you have already seen.",
+            "Create a new list for the answer.",
+            "Only append a number the first time it appears.",
+          ],
+          solution:
+            "nums = list(map(int, input().split()))\nseen = set()\nresult = []\nfor num in nums:\n    if num not in seen:\n        result.append(num)\n        seen.add(num)\nprint(*result)",
+          tests: [
+            ["2 3 2 4 3 5", "2 3 4 5"],
+            ["1 1 1", "1"],
+            ["4 2 4 2 9", "4 2 9"],
+          ],
+        },
+        {
+          id: 20,
+          cat: "Lists",
+          title: "Move zeros to the end",
+          level: "Intermediate",
+          time: "15 min",
+          prompt:
+            "Move all zeros in a list to the end while keeping the relative order of non-zero elements.",
+          input: "One line of space-separated integers.",
+          output: "Print the reordered list.",
+          examples: "Input: 0 1 0 3 12  →  Output: 1 3 12 0 0",
+          hints: [
+            "Separate non-zero values from zero values.",
+            "Keep the order of the non-zero values unchanged.",
+            "Join the non-zero list with a list containing the same number of zeros.",
+          ],
+          solution:
+            "nums = list(map(int, input().split()))\nnonzero = [x for x in nums if x != 0]\nzeros = [0] * (len(nums) - len(nonzero))\nprint(*(nonzero + zeros))",
+          tests: [
+            ["0 1 0 3 12", "1 3 12 0 0"],
+            ["1 2 3", "1 2 3"],
+            ["0 0", "0 0"],
+          ],
+        },
+        {
+          id: 21,
+          cat: "Functions",
+          title: "Is it a perfect number?",
+          level: "Intermediate",
+          time: "15 min",
+          prompt:
+            "A perfect number equals the sum of its positive proper divisors (excluding itself). Write a function is_perfect(n).",
+          input: "One positive integer n.",
+          output: "Print True or False.",
+          examples: "Input: 28  →  Output: True\nInput: 12  →  Output: False",
+          hints: [
+            "For n = 28, the proper divisors are 1, 2, 4, 7, 14.",
+            "Check divisors from 1 up to n - 1.",
+            "Return whether their sum equals n.",
+          ],
+          solution:
+            "def is_perfect(n):\n    total = 0\n    for i in range(1, n):\n        if n % i == 0:\n            total += i\n    return total == n\n\nn = int(input())\nprint(is_perfect(n))",
+          tests: [
+            ["28", "True"],
+            ["12", "False"],
+            ["6", "True"],
+            ["1", "False"],
+          ],
+        },
+        {
+          id: 22,
+          cat: "Functions",
+          title: "Recursive digit sum",
+          level: "Advanced",
+          time: "18 min",
+          prompt:
+            "Write a recursive function that returns the sum of the digits of a non-negative integer.",
+          input: "One non-negative integer n.",
+          output: "Print the digit sum.",
+          examples: "Input: 583  →  Output: 16",
+          hints: [
+            "A recursive function needs a base case.",
+            "When n is a single digit, return n.",
+            "Otherwise add n % 10 to the recursive result for n // 10.",
+          ],
+          solution:
+            "def digit_sum(n):\n    if n < 10:\n        return n\n    return n % 10 + digit_sum(n // 10)\n\nn = int(input())\nprint(digit_sum(n))",
+          tests: [
+            ["583", "16"],
+            ["9", "9"],
+            ["1000", "1"],
+            ["0", "0"],
+          ],
+        },
+        {
+          id: 23,
+          cat: "Algorithms",
+          title: "Binary search",
+          level: "Advanced",
+          time: "20 min",
+          prompt:
+            "Implement binary search on a sorted list. Return the zero-based index of target, or -1 if it is absent.",
+          input: "Line 1: sorted space-separated integers. Line 2: target.",
+          output: "Print the index or -1.",
+          examples: "Input:\n1 3 5 7 9\n7  →  Output: 3",
+          hints: [
+            "Keep left and right boundaries.",
+            "Check the middle element of the current search range.",
+            "If the middle is too small, search the right half; otherwise search the left half.",
+          ],
+          solution:
+            "nums = list(map(int, input().split()))\ntarget = int(input())\nleft, right = 0, len(nums) - 1\nanswer = -1\nwhile left <= right:\n    mid = (left + right) // 2\n    if nums[mid] == target:\n        answer = mid\n        break\n    elif nums[mid] < target:\n        left = mid + 1\n    else:\n        right = mid - 1\nprint(answer)",
+          tests: [
+            ["1 3 5 7 9\n7", "3"],
+            ["2 4 6 8\n5", "-1"],
+            ["10\n10", "0"],
+          ],
+        },
+        {
+          id: 24,
+          cat: "Algorithms",
+          title: "Two sum",
+          level: "Intermediate",
+          time: "18 min",
+          prompt:
+            "Given a list and a target, print the indices of two different elements whose values add up to the target. Assume exactly one solution exists.",
+          input: "Line 1: space-separated integers. Line 2: target.",
+          output: "Print the two indices in ascending order.",
+          examples: "Input:\n2 7 11 15\n9  →  Output: 0 1",
+          hints: [
+            "For each number, ask what partner value would complete the target.",
+            "The partner is target - current_number.",
+            "A dictionary can store values you have already visited and their indices.",
+          ],
+          solution:
+            "nums = list(map(int, input().split()))\ntarget = int(input())\nseen = {}\nfor i, num in enumerate(nums):\n    need = target - num\n    if need in seen:\n        print(seen[need], i)\n        break\n    seen[num] = i",
+          tests: [
+            ["2 7 11 15\n9", "0 1"],
+            ["3 2 4\n6", "1 2"],
+            ["3 3\n6", "0 1"],
+          ],
+        },
+        {
+          id: 25,
+          cat: "Algorithms",
+          title: "Balanced brackets",
+          level: "Advanced",
+          time: "20 min",
+          prompt:
+            "Determine whether a string containing only (), [], and {} has correctly matched and nested brackets.",
+          input: "One line containing bracket characters.",
+          output: "Print Valid or Invalid.",
+          examples:
+            "Input: {[]}()  →  Output: Valid\nInput: ([)]  →  Output: Invalid",
+          hints: [
+            "The most recently opened bracket must close first.",
+            "This is a classic use case for a stack.",
+            "Push opening brackets; when you see a closing bracket, compare it with the top of the stack.",
+          ],
+          solution:
+            's = input().strip()\nstack = []\npairs = {")": "(", "]": "[", "}": "{"}\nvalid = True\nfor ch in s:\n    if ch in "([{":\n        stack.append(ch)\n    elif not stack or stack.pop() != pairs[ch]:\n        valid = False\n        break\nprint("Valid" if valid and not stack else "Invalid")',
+          tests: [
+            ["{[]}()", "Valid"],
+            ["([)]", "Invalid"],
+            ["(((", "Invalid"],
+            ["", "Valid"],
+          ],
+        },
+        {
+          id: 26,
+          cat: "Algorithms",
+          title: "Maximum subarray sum",
+          level: "Advanced",
+          time: "25 min",
+          prompt:
+            "Find the largest possible sum of a contiguous, non-empty subarray. The list may contain negative values.",
+          input: "One line of space-separated integers.",
+          output: "Print the maximum subarray sum.",
+          examples: "Input: -2 1 -3 4 -1 2 1 -5 4  →  Output: 6",
+          hints: [
+            "A contiguous subarray must use neighbouring elements.",
+            "At each element, decide whether to extend the previous subarray or start fresh.",
+            "Keep a current sum and a best sum. This is Kadane’s algorithm.",
+          ],
+          solution:
+            "nums = list(map(int, input().split()))\ncurrent = best = nums[0]\nfor num in nums[1:]:\n    current = max(num, current + num)\n    best = max(best, current)\nprint(best)",
+          tests: [
+            ["-2 1 -3 4 -1 2 1 -5 4", "6"],
+            ["-5 -2 -9", "-2"],
+            ["1 2 3", "6"],
+          ],
+        },
+        {
+          id: 27,
+          cat: "Dictionaries",
+          title: "Word frequency",
+          level: "Intermediate",
+          time: "15 min",
+          prompt:
+            "Count how often each word appears in a sentence, ignoring case and basic punctuation. Print words in alphabetical order as word: count.",
+          input: "One line of text.",
+          output: "Print one word-count pair per line.",
+          examples: "Input: Cat dog cat  →  Output:\ncat: 2\ndog: 1",
+          hints: [
+            "Normalise the sentence to lowercase.",
+            "Use split() to get words and a dictionary to count them.",
+            "Sort the dictionary keys before printing.",
+          ],
+          solution:
+            'import string\nwords = input().lower().translate(str.maketrans("", "", string.punctuation)).split()\ncounts = {}\nfor word in words:\n    counts[word] = counts.get(word, 0) + 1\nfor word in sorted(counts):\n    print(f"{word}: {counts[word]}")',
+          tests: [
+            ["Cat dog cat", "cat: 2\ndog: 1"],
+            ["Hi, hi!", "hi: 2"],
+          ],
+        },
+        {
+          id: 28,
+          cat: "Dictionaries",
+          title: "Group words by first letter",
+          level: "Intermediate",
+          time: "18 min",
+          prompt:
+            "Group a list of words by their first letter. Print groups in alphabetical order of the first letter; words within each group keep input order.",
+          input: "One line of space-separated words.",
+          output: "Print letter: word1, word2 for each group.",
+          examples:
+            "Input: apple ant bat ball  →  Output:\na: apple, ant\nb: bat, ball",
+          hints: [
+            "A dictionary can map each starting letter to a list.",
+            "For every word, find word[0].",
+            "Append the word to that letter’s list, then print keys in sorted order.",
+          ],
+          solution:
+            "words = input().split()\ngroups = {}\nfor word in words:\n    key = word[0].lower()\n    groups.setdefault(key, []).append(word)\nfor key in sorted(groups):\n    print(f\"{key}: {', '.join(groups[key])}\")",
+          tests: [
+            ["apple ant bat ball", "a: apple, ant\nb: bat, ball"],
+            ["dog deer cat", "c: cat\nd: dog, deer"],
+          ],
+        },
+        {
+          id: 29,
+          cat: "Problem solving",
+          title: "Find the missing number",
+          level: "Intermediate",
+          time: "15 min",
+          prompt:
+            "A list contains distinct numbers from 0 to n with exactly one number missing. Find the missing number.",
+          input: "One line of space-separated integers.",
+          output: "Print the missing number.",
+          examples: "Input: 3 0 1  →  Output: 2",
+          hints: [
+            "The complete range should contain n + 1 numbers.",
+            "Compare the expected sum from 0 to n with the actual sum.",
+            "The sum from 0 to n is n * (n + 1) // 2.",
+          ],
+          solution:
+            "nums = list(map(int, input().split()))\nn = len(nums)\nexpected = n * (n + 1) // 2\nprint(expected - sum(nums))",
+          tests: [
+            ["3 0 1", "2"],
+            ["0 1", "2"],
+            ["9 6 4 2 3 5 7 0 1", "8"],
+          ],
+        },
+        {
+          id: 30,
+          cat: "Problem solving",
+          title: "Run-length encoding",
+          level: "Advanced",
+          time: "22 min",
+          prompt:
+            "Compress a string by replacing each consecutive run of the same character with the character followed by its count. For example, aaabb becomes a3b2.",
+          input: "One line of text.",
+          output:
+            "Print the encoded string. Empty input produces empty output.",
+          examples: "Input: aaabbc  →  Output: a3b2c1",
+          hints: [
+            "You need to compare each character with the previous one.",
+            "Keep a running count for the current character.",
+            "When the character changes, add the previous character and its count to the result.",
+          ],
+          solution:
+            's = input()\nif not s:\n    print("")\nelse:\n    result = []\n    current = s[0]\n    count = 1\n    for ch in s[1:]:\n        if ch == current:\n            count += 1\n        else:\n            result.append(current + str(count))\n            current = ch\n            count = 1\n    result.append(current + str(count))\n    print("".join(result))',
+          tests: [
+            ["aaabbc", "a3b2c1"],
+            ["abcd", "a1b1c1d1"],
+            ["zzzz", "z4"],
+          ],
+        },
+        {
+          id: 31,
+          cat: "Number logic",
+          title: "Reverse an integer",
+          level: "Beginner",
+          time: "8 min",
+          prompt:
+            "Given an integer, print its digits in reverse order. Preserve the sign for negative numbers; do not convert the number to a string.",
+          input: "One integer n.",
+          output: "Print the reversed integer.",
+          examples: "Input: 1204 → Output: 4021\nInput: -53 → Output: -35",
+          hints: [
+            "Think about extracting the last digit repeatedly.",
+            "Use remainder and integer division; keep track of the sign.",
+            "Build the reversed number by multiplying the current result by 10 before adding the next digit.",
+          ],
+          solution:
+            "n = int(input())\nsign = -1 if n < 0 else 1\nn = abs(n)\nrev = 0\nwhile n > 0:\n    rev = rev * 10 + n % 10\n    n //= 10\nprint(sign * rev)",
+          tests: [
+            ["1204", "4021"],
+            ["-53", "-35"],
+            ["7", "7"],
+            ["0", "0"],
+          ],
+        },
+        {
+          id: 32,
+          cat: "Number logic",
+          title: "Count digits",
+          level: "Beginner",
+          time: "6 min",
+          prompt:
+            "Count the number of digits in an integer. Zero has one digit; the minus sign is not a digit.",
+          input: "One integer n.",
+          output: "Print the digit count.",
+          examples: "Input: -908 → Output: 3",
+          hints: [
+            "Work with the absolute value so the sign is ignored.",
+            "A loop can remove one digit at a time using integer division.",
+            "Handle zero separately because its loop would not run.",
+          ],
+          solution:
+            "n = abs(int(input()))\nif n == 0:\n    print(1)\nelse:\n    count = 0\n    while n > 0:\n        count += 1\n        n //= 10\n    print(count)",
+          tests: [
+            ["-908", "3"],
+            ["0", "1"],
+            ["10000", "5"],
+          ],
+        },
+        {
+          id: 33,
+          cat: "Number logic",
+          title: "Product of digits",
+          level: "Beginner",
+          time: "8 min",
+          prompt:
+            "Find the product of all digits of a non-negative integer. The product for 0 is 0.",
+          input: "One non-negative integer n.",
+          output: "Print the product of its digits.",
+          examples: "Input: 234 → Output: 24",
+          hints: [
+            "Extract digits one by one.",
+            "Start with a multiplicative identity, then multiply each digit.",
+            "Remember that zero itself has a digit.",
+          ],
+          solution:
+            "n = int(input())\nif n == 0:\n    print(0)\nelse:\n    product = 1\n    while n > 0:\n        product *= n % 10\n        n //= 10\n    print(product)",
+          tests: [
+            ["234", "24"],
+            ["105", "0"],
+            ["7", "7"],
+            ["0", "0"],
+          ],
+        },
+        {
+          id: 34,
+          cat: "Number logic",
+          title: "Check perfect number",
+          level: "Intermediate",
+          time: "15 min",
+          prompt:
+            "A positive integer is perfect if the sum of its positive divisors smaller than itself equals the number. Determine whether n is perfect.",
+          input: "One positive integer n.",
+          output: "Print Yes or No.",
+          examples: "Input: 28 → Output: Yes\nInput: 12 → Output: No",
+          hints: [
+            "List the proper divisors, not including the number itself.",
+            "You only need to check possible divisors up to the square root.",
+            "When a divisor is found, its paired divisor can be added too.",
+          ],
+          solution:
+            "n = int(input())\ntotal = 0\nfor d in range(1, int(n ** 0.5) + 1):\n    if n % d == 0:\n        if d != n:\n            total += d\n        pair = n // d\n        if pair != d and pair != n:\n            total += pair\nprint('Yes' if n > 1 and total == n else 'No')",
+          tests: [
+            ["28", "Yes"],
+            ["12", "No"],
+            ["6", "Yes"],
+            ["1", "No"],
+          ],
+        },
+        {
+          id: 35,
+          cat: "Number logic",
+          title: "Greatest common divisor",
+          level: "Beginner",
+          time: "10 min",
+          prompt:
+            "Read two integers and print their greatest common divisor (GCD), the largest positive integer that divides both.",
+          input: "Two integers a and b on one line.",
+          output: "Print their non-negative GCD.",
+          examples: "Input: 18 24 → Output: 6",
+          hints: [
+            "Repeatedly replace the larger problem with a smaller remainder problem.",
+            "If b is not zero, the pair (a, b) can become (b, a % b).",
+            "Stop when the second value becomes zero.",
+          ],
+          solution:
+            "a, b = map(int, input().split())\na, b = abs(a), abs(b)\nwhile b:\n    a, b = b, a % b\nprint(a)",
+          tests: [
+            ["18 24", "6"],
+            ["7 13", "1"],
+            ["0 9", "9"],
+            ["42 0", "42"],
+          ],
+        },
+        {
+          id: 36,
+          cat: "Number logic",
+          title: "Least common multiple",
+          level: "Intermediate",
+          time: "12 min",
+          prompt:
+            "Find the least common multiple (LCM) of two integers. If either input is zero, print 0.",
+          input: "Two integers a and b on one line.",
+          output: "Print the non-negative LCM.",
+          examples: "Input: 6 8 → Output: 24",
+          hints: [
+            "Use the relationship between GCD and LCM.",
+            "Find the GCD first, then use both absolute input values.",
+            "Avoid division by zero when either number is zero.",
+          ],
+          solution:
+            "a, b = map(int, input().split())\nx, y = abs(a), abs(b)\nif x == 0 or y == 0:\n    print(0)\nelse:\n    p, q = x, y\n    while q:\n        p, q = q, p % q\n    print(x // p * y)",
+          tests: [
+            ["6 8", "24"],
+            ["5 7", "35"],
+            ["0 9", "0"],
+          ],
+        },
+        {
+          id: 37,
+          cat: "Number logic",
+          title: "Convert decimal to binary",
+          level: "Beginner",
+          time: "12 min",
+          prompt:
+            "Convert a non-negative decimal integer to its binary representation without using bin().",
+          input: "One non-negative integer n.",
+          output: "Print its binary representation without the 0b prefix.",
+          examples: "Input: 13 → Output: 1101",
+          hints: [
+            "Binary digits are remainders after division by 2.",
+            "The remainders are produced from right to left.",
+            "Reverse the collected digits; handle zero separately.",
+          ],
+          solution:
+            "n = int(input())\nif n == 0:\n    print('0')\nelse:\n    bits = ''\n    while n > 0:\n        bits = str(n % 2) + bits\n        n //= 2\n    print(bits)",
+          tests: [
+            ["13", "1101"],
+            ["8", "1000"],
+            ["0", "0"],
+            ["31", "11111"],
+          ],
+        },
+        {
+          id: 38,
+          cat: "Number logic",
+          title: "Harshad number",
+          level: "Intermediate",
+          time: "12 min",
+          prompt:
+            "A positive integer is a Harshad number if it is divisible by the sum of its digits. Check n.",
+          input: "One positive integer n.",
+          output: "Print Yes or No.",
+          examples: "Input: 18 → Output: Yes\nInput: 19 → Output: No",
+          hints: [
+            "First calculate the sum of digits.",
+            "Then check divisibility using the remainder operator.",
+            "Keep the digit-sum calculation separate from the final check.",
+          ],
+          solution:
+            "n = int(input())\nt = n\ns = 0\nwhile t:\n    s += t % 10\n    t //= 10\nprint('Yes' if n > 0 and n % s == 0 else 'No')",
+          tests: [
+            ["18", "Yes"],
+            ["19", "No"],
+            ["1", "Yes"],
+            ["1729", "Yes"],
+          ],
+        },
+        {
+          id: 39,
+          cat: "Conditions",
+          title: "Grade calculator",
+          level: "Beginner",
+          time: "8 min",
+          prompt:
+            "Given a score from 0 to 100, print A for 90–100, B for 80–89, C for 70–79, D for 60–69, and F below 60.",
+          input: "One integer score from 0 to 100.",
+          output: "Print the grade letter.",
+          examples: "Input: 84 → Output: B",
+          hints: [
+            "Check ranges from highest to lowest.",
+            "Use an if/elif/else chain so only one grade is selected.",
+            "The boundaries matter: test values just below and above each cutoff.",
+          ],
+          solution:
+            "score = int(input())\nif score >= 90:\n    print('A')\nelif score >= 80:\n    print('B')\nelif score >= 70:\n    print('C')\nelif score >= 60:\n    print('D')\nelse:\n    print('F')",
+          tests: [
+            ["84", "B"],
+            ["90", "A"],
+            ["79", "C"],
+            ["59", "F"],
+            ["60", "D"],
+          ],
+        },
+        {
+          id: 40,
+          cat: "Conditions",
+          title: "Triangle validity",
+          level: "Beginner",
+          time: "8 min",
+          prompt:
+            "Given three positive side lengths, determine whether they can form a triangle. The sum of any two sides must be greater than the third.",
+          input: "Three positive integers a, b, c on one line.",
+          output: "Print Valid or Invalid.",
+          examples:
+            "Input: 3 4 5 → Output: Valid\nInput: 1 2 3 → Output: Invalid",
+          hints: [
+            "A triangle must satisfy all three pairwise sum conditions.",
+            "Try sorting the sides: only the two smaller sides need to exceed the largest.",
+            "Equality is not enough.",
+          ],
+          solution:
+            "a, b, c = sorted(map(int, input().split()))\nprint('Valid' if a > 0 and a + b > c else 'Invalid')",
+          tests: [
+            ["3 4 5", "Valid"],
+            ["1 2 3", "Invalid"],
+            ["5 5 5", "Valid"],
+            ["2 3 6", "Invalid"],
+          ],
+        },
+        {
+          id: 41,
+          cat: "Conditions",
+          title: "Leap year checker",
+          level: "Beginner",
+          time: "7 min",
+          prompt:
+            "A year is a leap year if it is divisible by 400, or divisible by 4 but not by 100. Determine whether the given year is a leap year.",
+          input: "One positive integer year.",
+          output: "Print Leap Year or Not Leap Year.",
+          examples:
+            "Input: 2000 → Output: Leap Year\nInput: 1900 → Output: Not Leap Year",
+          hints: [
+            "Divisibility by 4 is not the whole rule.",
+            "Centuries are special: check divisibility by 400.",
+            "Put the 400 rule before the general 4 rule.",
+          ],
+          solution:
+            "y = int(input())\nif y % 400 == 0 or (y % 4 == 0 and y % 100 != 0):\n    print('Leap Year')\nelse:\n    print('Not Leap Year')",
+          tests: [
+            ["2000", "Leap Year"],
+            ["1900", "Not Leap Year"],
+            ["2024", "Leap Year"],
+            ["2023", "Not Leap Year"],
+          ],
+        },
+        {
+          id: 42,
+          cat: "Loops",
+          title: "Multiplication table",
+          level: "Beginner",
+          time: "7 min",
+          prompt:
+            "Print the multiplication table of n from 1 through 10, one result per line, in the format n x i = result.",
+          input: "One integer n.",
+          output: "Print exactly 10 lines.",
+          examples: "Input: 3 → Output: 3 x 1 = 3 ... 3 x 10 = 30",
+          hints: [
+            "You need exactly ten repetitions.",
+            "The multiplier should begin at 1 and include 10.",
+            "An f-string can format each line.",
+          ],
+          solution:
+            "n = int(input())\nfor i in range(1, 11):\n    print(f'{n} x {i} = {n * i}')",
+          tests: [
+            [
+              "3",
+              "3 x 1 = 3\n3 x 2 = 6\n3 x 3 = 9\n3 x 4 = 12\n3 x 5 = 15\n3 x 6 = 18\n3 x 7 = 21\n3 x 8 = 24\n3 x 9 = 27\n3 x 10 = 30",
+            ],
+            [
+              "0",
+              "0 x 1 = 0\n0 x 2 = 0\n0 x 3 = 0\n0 x 4 = 0\n0 x 5 = 0\n0 x 6 = 0\n0 x 7 = 0\n0 x 8 = 0\n0 x 9 = 0\n0 x 10 = 0",
+            ],
+          ],
+        },
+        {
+          id: 43,
+          cat: "Loops",
+          title: "Count vowels",
+          level: "Beginner",
+          time: "8 min",
+          prompt:
+            "Count the vowels (a, e, i, o, u) in a line of text, ignoring letter case.",
+          input: "One line of text.",
+          output: "Print the vowel count.",
+          examples: "Input: Programming Is Fun → Output: 5",
+          hints: [
+            "Convert the text to one consistent case.",
+            "Check each character against the set of five vowels.",
+            "Count matches; spaces and consonants do not contribute.",
+          ],
+          solution:
+            "s = input().lower()\ncount = 0\nfor ch in s:\n    if ch in 'aeiou':\n        count += 1\nprint(count)",
+          tests: [
+            ["Programming Is Fun", "5"],
+            ["rhythm", "0"],
+            ["AEIOU", "5"],
+            ["", "0"],
+          ],
+        },
+        {
+          id: 44,
+          cat: "Loops",
+          title: "Fibonacci up to n terms",
+          level: "Beginner",
+          time: "10 min",
+          prompt:
+            "Print the first n terms of the Fibonacci sequence, starting with 0 and 1. If n is 0, print an empty line.",
+          input: "One non-negative integer n.",
+          output: "Print the terms separated by single spaces.",
+          examples: "Input: 6 → Output: 0 1 1 2 3 5",
+          hints: [
+            "Keep the previous two terms rather than recalculating the sequence.",
+            "Each new term is the sum of the previous two.",
+            "Repeat exactly n times.",
+          ],
+          solution:
+            "n = int(input())\na, b = 0, 1\nresult = []\nfor _ in range(n):\n    result.append(str(a))\n    a, b = b, a + b\nprint(' '.join(result))",
+          tests: [
+            ["6", "0 1 1 2 3 5"],
+            ["1", "0"],
+            ["0", ""],
+            ["8", "0 1 1 2 3 5 8 13"],
+          ],
+        },
+        {
+          id: 45,
+          cat: "Loops",
+          title: "First non-repeating character",
+          level: "Intermediate",
+          time: "15 min",
+          prompt:
+            "Given a string, print the first character that appears exactly once. If no such character exists, print -1.",
+          input: "One line of text.",
+          output: "Print the character or -1.",
+          examples: "Input: swiss → Output: w",
+          hints: [
+            "You need both frequency information and original order.",
+            "Count each character first, then scan the original string again.",
+            "The first character with frequency one is the answer.",
+          ],
+          solution:
+            "s = input()\ncounts = {}\nfor ch in s:\n    counts[ch] = counts.get(ch, 0) + 1\nfor ch in s:\n    if counts[ch] == 1:\n        print(ch)\n        break\nelse:\n    print(-1)",
+          tests: [
+            ["swiss", "w"],
+            ["aabb", "-1"],
+            ["abc", "a"],
+            ["aabcc", "b"],
+          ],
+        },
+        {
+          id: 46,
+          cat: "Strings",
+          title: "Palindrome phrase",
+          level: "Beginner",
+          time: "9 min",
+          prompt:
+            "Check whether a line is a palindrome after converting to lowercase and removing all non-alphanumeric characters.",
+          input: "One line of text.",
+          output: "Print Yes or No.",
+          examples: "Input: A man, a plan, a canal: Panama → Output: Yes",
+          hints: [
+            "Ignore spaces and punctuation before comparing.",
+            "Build a cleaned version containing only letters and digits.",
+            "Compare the cleaned text with its reverse.",
+          ],
+          solution:
+            "s = input().lower()\nclean = ''.join(ch for ch in s if ch.isalnum())\nprint('Yes' if clean == clean[::-1] else 'No')",
+          tests: [
+            ["A man, a plan, a canal: Panama", "Yes"],
+            ["Hello", "No"],
+            ["No 'x' in Nixon", "Yes"],
+            ["", "Yes"],
+          ],
+        },
+        {
+          id: 47,
+          cat: "Strings",
+          title: "Run-length decode",
+          level: "Intermediate",
+          time: "16 min",
+          prompt:
+            "Decode a string where each letter is followed by a positive count, such as a3b2 becoming aaabb. Each letter appears once per run and counts are at least 1.",
+          input: "One encoded string, e.g. a3b2.",
+          output: "Print the decoded string.",
+          examples: "Input: a3b2c1 → Output: aaabbc",
+          hints: [
+            "Read the encoded text in pairs: a letter followed by its number.",
+            "The number may have more than one digit, so don't assume one character.",
+            "Append the letter repeated by its parsed count.",
+          ],
+          solution:
+            "s = input()\nresult = []\ni = 0\nwhile i < len(s):\n    ch = s[i]\n    i += 1\n    j = i\n    while j < len(s) and s[j].isdigit():\n        j += 1\n    result.append(ch * int(s[i:j]))\n    i = j\nprint(''.join(result))",
+          tests: [
+            ["a3b2c1", "aaabbc"],
+            ["z4", "zzzz"],
+            ["x12", "xxxxxxxxxxxx"],
+          ],
+        },
+        {
+          id: 48,
+          cat: "Strings",
+          title: "Check anagrams",
+          level: "Beginner",
+          time: "10 min",
+          prompt:
+            "Two strings are anagrams if they contain the same characters with the same frequencies. Ignore spaces and letter case.",
+          input: "Two lines of text.",
+          output: "Print Yes or No.",
+          examples: "Input: listen / silent → Output: Yes",
+          hints: [
+            "Normalise both strings in the same way.",
+            "Order does not matter, but character counts do.",
+            "Compare sorted cleaned characters or frequency dictionaries.",
+          ],
+          solution:
+            "a = ''.join(ch.lower() for ch in input() if ch.isalnum())\nb = ''.join(ch.lower() for ch in input() if ch.isalnum())\nprint('Yes' if sorted(a) == sorted(b) else 'No')",
+          tests: [
+            ["listen\nsilent", "Yes"],
+            ["Dormitory\nDirty room", "Yes"],
+            ["hello\nworld", "No"],
+            ["aab\nabb", "No"],
+          ],
+        },
+        {
+          id: 49,
+          cat: "Strings",
+          title: "Longest word in a sentence",
+          level: "Beginner",
+          time: "8 min",
+          prompt:
+            "Print the longest word in a sentence. If multiple words share the maximum length, print the first one.",
+          input: "One line of space-separated words.",
+          output: "Print the longest word.",
+          examples: "Input: learn Python every day → Output: Python",
+          hints: [
+            "Split the sentence into words.",
+            "Track the best word found so far.",
+            "Update only when a strictly longer word appears to preserve the first tie.",
+          ],
+          solution:
+            "words = input().split()\nbest = ''\nfor word in words:\n    if len(word) > len(best):\n        best = word\nprint(best)",
+          tests: [
+            ["learn Python every day", "Python"],
+            ["red blue", "blue"],
+            ["logic", "logic"],
+          ],
+        },
+        {
+          id: 50,
+          cat: "Lists",
+          title: "Second largest distinct number",
+          level: "Beginner",
+          time: "10 min",
+          prompt:
+            "Find the second largest distinct value in a list of integers. If it does not exist, print -1.",
+          input: "One line of space-separated integers.",
+          output: "Print the second largest distinct value or -1.",
+          examples: "Input: 4 1 7 7 3 → Output: 4",
+          hints: [
+            "The second item in a sorted list may still equal the largest.",
+            "Remove duplicates conceptually before finding the second position.",
+            "Consider what happens when all values are equal.",
+          ],
+          solution:
+            "nums = list(map(int, input().split()))\nunique = sorted(set(nums))\nprint(unique[-2] if len(unique) >= 2 else -1)",
+          tests: [
+            ["4 1 7 7 3", "4"],
+            ["5 5 5", "-1"],
+            ["-2 -1 0", "-1"],
+            ["9 2", "2"],
+          ],
+        },
+        {
+          id: 51,
+          cat: "Lists",
+          title: "Rotate list right",
+          level: "Intermediate",
+          time: "14 min",
+          prompt:
+            "Rotate a list to the right by k positions. k may be larger than the list length. Preserve the order of elements.",
+          input:
+            "First line: space-separated integers. Second line: integer k.",
+          output: "Print the rotated list separated by spaces.",
+          examples: "Input: 1 2 3 4 5; k=2 → Output: 4 5 1 2 3",
+          hints: [
+            "A right rotation moves the last elements to the front.",
+            "Reduce k using the list length so large rotations are manageable.",
+            "Use slicing after handling an empty list.",
+          ],
+          solution:
+            "nums = list(map(int, input().split()))\nk = int(input())\nif nums:\n    k %= len(nums)\n    nums = nums[-k:] + nums[:-k] if k else nums\nprint(*nums)",
+          tests: [
+            ["1 2 3 4 5\n2", "4 5 1 2 3"],
+            ["1 2 3\n4", "3 1 2"],
+            ["1 2\n0", "1 2"],
+          ],
+        },
+        {
+          id: 52,
+          cat: "Lists",
+          title: "Move zeros to end",
+          level: "Beginner",
+          time: "10 min",
+          prompt:
+            "Move all zeros in a list to the end while keeping the relative order of non-zero elements unchanged.",
+          input: "One line of space-separated integers.",
+          output: "Print the rearranged list separated by spaces.",
+          examples: "Input: 0 1 0 3 12 → Output: 1 3 12 0 0",
+          hints: [
+            "Separate the non-zero values from the zeros.",
+            "The order of non-zero values must not change.",
+            "Add the correct number of zeros after the non-zero values.",
+          ],
+          solution:
+            "nums = list(map(int, input().split()))\nnonzero = [x for x in nums if x != 0]\nzeros = [0] * (len(nums) - len(nonzero))\nprint(*(nonzero + zeros))",
+          tests: [
+            ["0 1 0 3 12", "1 3 12 0 0"],
+            ["0 0 0", "0 0 0"],
+            ["4 2 1", "4 2 1"],
+          ],
+        },
+        {
+          id: 53,
+          cat: "Lists",
+          title: "Pair sum exists",
+          level: "Beginner",
+          time: "10 min",
+          prompt:
+            "Given a list and a target, determine whether two different elements add up to the target.",
+          input:
+            "First line: space-separated integers. Second line: target integer.",
+          output: "Print Yes or No.",
+          examples: "Input: 2 7 11 15; target=9 → Output: Yes",
+          hints: [
+            "For each value, think about the partner needed to reach the target.",
+            "A set can remember values already visited.",
+            "Check for the partner before adding the current value to the set.",
+          ],
+          solution:
+            "nums = list(map(int, input().split()))\ntarget = int(input())\nseen = set()\nfound = False\nfor x in nums:\n    if target - x in seen:\n        found = True\n        break\n    seen.add(x)\nprint('Yes' if found else 'No')",
+          tests: [
+            ["2 7 11 15\n9", "Yes"],
+            ["3 3\n6", "Yes"],
+            ["1 2 3\n7", "No"],
+            ["5\n10", "No"],
+          ],
+        },
+        {
+          id: 54,
+          cat: "Lists",
+          title: "Merge two sorted lists",
+          level: "Intermediate",
+          time: "14 min",
+          prompt:
+            "Merge two already sorted integer lists into one sorted list without calling sort() or sorted().",
+          input: "Two lines, each containing a sorted list of integers.",
+          output: "Print the merged list separated by spaces.",
+          examples: "Input: 1 4 7 / 2 3 8 → Output: 1 2 3 4 7 8",
+          hints: [
+            "Use one pointer for each list.",
+            "At each step, append the smaller pointed-to value.",
+            "After one list ends, append the remaining values from the other.",
+          ],
+          solution:
+            "a = list(map(int, input().split()))\nb = list(map(int, input().split()))\ni = j = 0\nout = []\nwhile i < len(a) and j < len(b):\n    if a[i] <= b[j]:\n        out.append(a[i]); i += 1\n    else:\n        out.append(b[j]); j += 1\nout.extend(a[i:])\nout.extend(b[j:])\nprint(*out)",
+          tests: [
+            ["1 4 7\n2 3 8", "1 2 3 4 7 8"],
+            ["\n1 2", "1 2"],
+            ["1 1\n1 1", "1 1 1 1"],
+          ],
+        },
+        {
+          id: 55,
+          cat: "Lists",
+          title: "Maximum difference in order",
+          level: "Intermediate",
+          time: "15 min",
+          prompt:
+            "Given a list, find the maximum value of nums[j] - nums[i] where j is greater than i. If no positive difference exists, print 0.",
+          input: "One line of space-separated integers.",
+          output: "Print the maximum difference or 0.",
+          examples: "Input: 7 1 5 3 6 4 → Output: 5",
+          hints: [
+            "The buy-like first value must occur before the later larger value.",
+            "Track the smallest value seen so far.",
+            "At each position, compare the current value with that earlier minimum.",
+          ],
+          solution:
+            "nums = list(map(int, input().split()))\nminimum = nums[0]\nbest = 0\nfor x in nums[1:]:\n    best = max(best, x - minimum)\n    minimum = min(minimum, x)\nprint(best)",
+          tests: [
+            ["7 1 5 3 6 4", "5"],
+            ["9 7 4 2", "0"],
+            ["1 2", "1"],
+            ["5 5 5", "0"],
+          ],
+        },
+        {
+          id: 56,
+          cat: "Dictionaries",
+          title: "Character frequency",
+          level: "Beginner",
+          time: "9 min",
+          prompt:
+            "Count the frequency of every character in a string, ignoring spaces. Print characters in the order they first appear, using the format character: count.",
+          input: "One line of text.",
+          output: "Print one frequency per line.",
+          examples: "Input: banana → Output: b: 1 / a: 3 / n: 2",
+          hints: [
+            "A dictionary can store a count for each character.",
+            "Skip spaces, but do not sort the characters.",
+            "Insertion order preserves the first appearance in modern Python.",
+          ],
+          solution:
+            "s = input()\ncounts = {}\nfor ch in s:\n    if ch != ' ':\n        counts[ch] = counts.get(ch, 0) + 1\nfor ch, count in counts.items():\n    print(f'{ch}: {count}')",
+          tests: [
+            ["banana", "b: 1\na: 3\nn: 2"],
+            ["a a b", "a: 2\nb: 1"],
+            ["", ""],
+          ],
+        },
+        {
+          id: 57,
+          cat: "Dictionaries",
+          title: "Most frequent element",
+          level: "Intermediate",
+          time: "12 min",
+          prompt:
+            "Find the most frequent integer in a list. If there is a tie, print the smallest tied value.",
+          input: "One line of space-separated integers.",
+          output: "Print the selected integer.",
+          examples: "Input: 4 1 4 2 2 → Output: 2",
+          hints: [
+            "Count each number's occurrences.",
+            "Find the largest frequency.",
+            "Among values with that frequency, choose the smallest.",
+          ],
+          solution:
+            "nums = list(map(int, input().split()))\ncounts = {}\nfor x in nums:\n    counts[x] = counts.get(x, 0) + 1\nbest_count = max(counts.values())\nprint(min(x for x, c in counts.items() if c == best_count))",
+          tests: [
+            ["4 1 4 2 2", "2"],
+            ["3 3 1", "3"],
+            ["9 8 7", "7"],
+          ],
+        },
+        {
+          id: 58,
+          cat: "Functions",
+          title: "Create a calculator function",
+          level: "Beginner",
+          time: "10 min",
+          prompt:
+            "Read two numbers and an operator (+, -, *, /). Write a function calculate(a, op, b). Division by zero should print Error.",
+          input: "One line: a operator b.",
+          output:
+            "Print the calculation result, or Error for division by zero.",
+          examples: "Input: 8 * 3 → Output: 24",
+          hints: [
+            "Put the decision logic inside a function.",
+            "Each operator maps to one arithmetic operation.",
+            "Check division by zero before dividing.",
+          ],
+          solution:
+            "def calculate(a, op, b):\n    if op == '+': return a + b\n    if op == '-': return a - b\n    if op == '*': return a * b\n    if op == '/':\n        return 'Error' if b == 0 else a / b\n\na, op, b = input().split()\nresult = calculate(float(a), op, float(b))\nif result == 'Error': print(result)\nelif isinstance(result, float) and result.is_integer(): print(int(result))\nelse: print(result)",
+          tests: [
+            ["8 * 3", "24"],
+            ["9 / 0", "Error"],
+            ["7 - 10", "-3"],
+            ["8 / 2", "4"],
+          ],
+        },
+        {
+          id: 59,
+          cat: "Functions",
+          title: "Validate password rules",
+          level: "Intermediate",
+          time: "13 min",
+          prompt:
+            "Check whether a password has at least 8 characters, at least one uppercase letter, one lowercase letter, and one digit.",
+          input: "One line containing the password.",
+          output: "Print Strong or Weak.",
+          examples: "Input: Python123 → Output: Strong",
+          hints: [
+            "Think of four separate conditions.",
+            "Use any() to check whether at least one character meets a rule.",
+            "All four conditions must be true.",
+          ],
+          solution:
+            "s = input()\nvalid = (len(s) >= 8 and any(c.isupper() for c in s)\n         and any(c.islower() for c in s)\n         and any(c.isdigit() for c in s))\nprint('Strong' if valid else 'Weak')",
+          tests: [
+            ["Python123", "Strong"],
+            ["python123", "Weak"],
+            ["PYTHON123", "Weak"],
+            ["Py1", "Weak"],
+          ],
+        },
+        {
+          id: 60,
+          cat: "Functions",
+          title: "Recursive sum of digits",
+          level: "Intermediate",
+          time: "13 min",
+          prompt:
+            "Write a recursive function that returns the sum of the digits of a non-negative integer.",
+          input: "One non-negative integer n.",
+          output: "Print the sum of its digits.",
+          examples: "Input: 583 → Output: 16",
+          hints: [
+            "A recursive function needs a base case.",
+            "A number can be split into its last digit and the remaining leading digits.",
+            "The recursive call handles the smaller remaining number.",
+          ],
+          solution:
+            "def digit_sum(n):\n    if n < 10:\n        return n\n    return n % 10 + digit_sum(n // 10)\nprint(digit_sum(int(input())))",
+          tests: [
+            ["583", "16"],
+            ["0", "0"],
+            ["99", "18"],
+            ["1001", "2"],
+          ],
+        },
+        {
+          id: 61,
+          cat: "Problem solving",
+          title: "Binary search",
+          level: "Intermediate",
+          time: "18 min",
+          prompt:
+            "Given a sorted list of distinct integers and a target, print the zero-based index of the target. If it is absent, print -1. Implement binary search.",
+          input: "First line: sorted integers. Second line: target.",
+          output: "Print the index or -1.",
+          examples: "Input: 1 3 5 7 9; target=7 → Output: 3",
+          hints: [
+            "Use left and right boundaries around the remaining search range.",
+            "Inspect the middle element and discard half the range.",
+            "Be careful to update boundaries so the loop always makes progress.",
+          ],
+          solution:
+            "nums = list(map(int, input().split()))\ntarget = int(input())\nleft, right = 0, len(nums) - 1\nanswer = -1\nwhile left <= right:\n    mid = (left + right) // 2\n    if nums[mid] == target:\n        answer = mid\n        break\n    elif nums[mid] < target:\n        left = mid + 1\n    else:\n        right = mid - 1\nprint(answer)",
+          tests: [
+            ["1 3 5 7 9\n7", "3"],
+            ["2 4 6\n5", "-1"],
+            ["1\n1", "0"],
+            ["\n3", "-1"],
+          ],
+        },
+        {
+          id: 62,
+          cat: "Problem solving",
+          title: "Balanced parentheses",
+          level: "Intermediate",
+          time: "18 min",
+          prompt:
+            "Given a string containing only (), determine whether every opening parenthesis is correctly closed in the right order.",
+          input: "One line containing parentheses.",
+          output: "Print Balanced or Not Balanced.",
+          examples: "Input: (()()) → Output: Balanced",
+          hints: [
+            "A closing parenthesis must match an earlier opening one.",
+            "Keep a running balance: opening adds one, closing subtracts one.",
+            "The balance must never become negative and must finish at zero.",
+          ],
+          solution:
+            "s = input().strip()\nbalance = 0\nvalid = True\nfor ch in s:\n    balance += 1 if ch == '(' else -1\n    if balance < 0:\n        valid = False\n        break\nprint('Balanced' if valid and balance == 0 else 'Not Balanced')",
+          tests: [
+            ["(()())", "Balanced"],
+            ["())(", "Not Balanced"],
+            ["", "Balanced"],
+            ["(((", "Not Balanced"],
+          ],
+        },
+        {
+          id: 63,
+          cat: "Problem solving",
+          title: "Find equilibrium index",
+          level: "Advanced",
+          time: "22 min",
+          prompt:
+            "Find the first index where the sum of elements to its left equals the sum of elements to its right. The current element is excluded from both sums. Print -1 if none exists.",
+          input: "One line of space-separated integers.",
+          output: "Print the first equilibrium index, zero-based.",
+          examples: "Input: 1 3 5 2 2 → Output: 2",
+          hints: [
+            "The total sum helps you avoid repeatedly summing both sides.",
+            "Maintain a running left sum as you scan.",
+            "Right sum equals total minus left sum minus the current value.",
+          ],
+          solution:
+            "nums = list(map(int, input().split()))\ntotal = sum(nums)\nleft = 0\nanswer = -1\nfor i, x in enumerate(nums):\n    if left == total - left - x:\n        answer = i\n        break\n    left += x\nprint(answer)",
+          tests: [
+            ["1 3 5 2 2", "2"],
+            ["1 2 3", "-1"],
+            ["0 0", "0"],
+            ["2 1 -1", "0"],
+          ],
+        },
+        {
+          id: 64,
+          cat: "Problem solving",
+          title: "Longest consecutive sequence",
+          level: "Advanced",
+          time: "25 min",
+          prompt:
+            "Find the length of the longest sequence of consecutive integer values in an unsorted list. The values need not be adjacent in the list.",
+          input: "One line of space-separated integers.",
+          output: "Print the length of the longest consecutive sequence.",
+          examples: "Input: 100 4 200 1 3 2 → Output: 4",
+          hints: [
+            "A set makes membership checks efficient.",
+            "Only start counting from values that have no predecessor in the set.",
+            "Walk forward while the next consecutive value exists.",
+          ],
+          solution:
+            "nums = list(map(int, input().split()))\nvalues = set(nums)\nbest = 0\nfor x in values:\n    if x - 1 not in values:\n        length = 1\n        while x + length in values:\n            length += 1\n        best = max(best, length)\nprint(best)",
+          tests: [
+            ["100 4 200 1 3 2", "4"],
+            ["1 2 0 1", "3"],
+            ["9 8 7", "3"],
+            ["5", "1"],
+          ],
+        },
+        {
+          id: 65,
+          cat: "Problem solving",
+          title: "Spiral matrix traversal",
+          level: "Advanced",
+          time: "25 min",
+          prompt:
+            "Given an n by n matrix, print its elements in clockwise spiral order, starting from the top-left corner.",
+          input: "First line: n. Next n lines: n integers each.",
+          output: "Print all values in spiral order separated by spaces.",
+          examples:
+            "Input: 3 / 1 2 3 / 4 5 6 / 7 8 9 → Output: 1 2 3 6 9 8 7 4 5",
+          hints: [
+            "Think in four boundaries: top, bottom, left and right.",
+            "After traversing one edge, move that boundary inward.",
+            "Before traversing the reverse edges, check that the boundaries still overlap.",
+          ],
+          solution:
+            "n = int(input())\nm = [list(map(int, input().split())) for _ in range(n)]\ntop, bottom, left, right = 0, n - 1, 0, n - 1\nout = []\nwhile top <= bottom and left <= right:\n    for c in range(left, right + 1): out.append(m[top][c])\n    top += 1\n    for r in range(top, bottom + 1): out.append(m[r][right])\n    right -= 1\n    if top <= bottom:\n        for c in range(right, left - 1, -1): out.append(m[bottom][c])\n        bottom -= 1\n    if left <= right:\n        for r in range(bottom, top - 1, -1): out.append(m[r][left])\n        left += 1\nprint(*out)",
+          tests: [
+            ["3\n1 2 3\n4 5 6\n7 8 9", "1 2 3 6 9 8 7 4 5"],
+            ["1\n42", "42"],
+            ["2\n1 2\n3 4", "1 2 4 3"],
+          ],
+        },
+        {
+          id: 66,
+          cat: "Patterns",
+          title: "Right triangle star pattern",
+          level: "Beginner",
+          time: "8 min",
+          prompt:
+            "Given n, print a left-aligned triangle of stars with row lengths 1 through n.",
+          input: "One positive integer n.",
+          output:
+            "Print n lines; row i contains i stars separated by single spaces.",
+          examples: "Input: 4 → Output: * / * * / * * * / * * * *",
+          hints: [
+            "The row number determines how many stars to print.",
+            "Use an outer loop for rows and an inner repetition for stars.",
+            "Join stars with a single space.",
+          ],
+          solution:
+            "n = int(input())\nfor i in range(1, n + 1):\n    print(' '.join(['*'] * i))",
+          tests: [
+            ["4", "*\n* *\n* * *\n* * * *"],
+            ["1", "*"],
+            ["2", "*\n* *"],
+          ],
+        },
+        {
+          id: 67,
+          cat: "Patterns",
+          title: "Number staircase",
+          level: "Beginner",
+          time: "8 min",
+          prompt:
+            "Print rows from 1 to n. Row i contains the numbers 1 through i separated by spaces.",
+          input: "One positive integer n.",
+          output: "Print the number staircase.",
+          examples: "Input: 4 → Output: 1 / 1 2 / 1 2 3 / 1 2 3 4",
+          hints: [
+            "The outer loop chooses the row number.",
+            "The inner loop prints numbers from 1 up to that row.",
+            "Build each row as text before printing.",
+          ],
+          solution:
+            "n = int(input())\nfor i in range(1, n + 1):\n    print(' '.join(str(x) for x in range(1, i + 1)))",
+          tests: [
+            ["4", "1\n1 2\n1 2 3\n1 2 3 4"],
+            ["2", "1\n1 2"],
+          ],
+        },
+        {
+          id: 68,
+          cat: "Patterns",
+          title: "Centered pyramid",
+          level: "Intermediate",
+          time: "12 min",
+          prompt:
+            "Print a centered pyramid of height n using stars. Row i has i stars; leading spaces decrease by one each row. Stars are separated by one space.",
+          input: "One positive integer n.",
+          output: "Print the centered pyramid.",
+          examples:
+            "Input: 3 → Output: two spaces + * / one space + * * / * * *",
+          hints: [
+            "Each row needs two independent counts: leading spaces and stars.",
+            "Leading spaces are n minus the row number.",
+            "Use a string of spaces followed by the joined stars.",
+          ],
+          solution:
+            "n = int(input())\nfor i in range(1, n + 1):\n    spaces = ' ' * (n - i)\n    stars = ' '.join(['*'] * i)\n    print(spaces + stars)",
+          tests: [
+            ["3", "  *\n * *\n* * *"],
+            ["1", "*"],
+            ["2", " *\n* *"],
+          ],
+        },
+        {
+          id: 69,
+          cat: "Loops",
+          title: "Prime numbers in a range",
+          level: "Intermediate",
+          time: "14 min",
+          prompt:
+            "Print all prime numbers between a and b inclusive. A prime number is greater than 1 and has exactly two positive divisors.",
+          input: "Two integers a and b on one line, with a <= b.",
+          output:
+            "Print primes in increasing order separated by spaces. Print an empty line if none exist.",
+          examples: "Input: 10 20 → Output: 11 13 17 19",
+          hints: [
+            "A prime candidate only needs divisor checks up to its square root.",
+            "Numbers below 2 are not prime.",
+            "Collect valid candidates, then print them in order.",
+          ],
+          solution:
+            "a, b = map(int, input().split())\nprimes = []\nfor n in range(max(2, a), b + 1):\n    is_prime = True\n    for d in range(2, int(n ** 0.5) + 1):\n        if n % d == 0:\n            is_prime = False\n            break\n    if is_prime:\n        primes.append(str(n))\nprint(' '.join(primes))",
+          tests: [
+            ["10 20", "11 13 17 19"],
+            ["1 5", "2 3 5"],
+            ["14 16", ""],
+            ["2 2", "2"],
+          ],
+        },
+        {
+          id: 70,
+          cat: "Loops",
+          title: "Collatz sequence length",
+          level: "Intermediate",
+          time: "15 min",
+          prompt:
+            "Start with a positive integer n. If it is even, divide by 2; otherwise multiply by 3 and add 1. Repeat until reaching 1. Print the number of steps taken.",
+          input: "One positive integer n.",
+          output: "Print the number of transformations.",
+          examples: "Input: 6 → Output: 8",
+          hints: [
+            "Stop when the current value becomes 1.",
+            "Count every transformation, not the starting value.",
+            "Apply the even and odd rules in each loop iteration.",
+          ],
+          solution:
+            "n = int(input())\nsteps = 0\nwhile n != 1:\n    if n % 2 == 0:\n        n //= 2\n    else:\n        n = 3 * n + 1\n    steps += 1\nprint(steps)",
+          tests: [
+            ["6", "8"],
+            ["1", "0"],
+            ["2", "1"],
+            ["3", "7"],
+          ],
+        },
+        {
+          id: 71,
+          cat: "Lists",
+          title: "Remove duplicates preserving order",
+          level: "Beginner",
+          time: "9 min",
+          prompt:
+            "Remove duplicate values from a list while keeping only the first occurrence of each value and preserving the original order.",
+          input: "One line of space-separated integers.",
+          output: "Print the resulting list separated by spaces.",
+          examples: "Input: 4 2 4 1 2 → Output: 4 2 1",
+          hints: [
+            "A set can tell you whether a value has appeared before.",
+            "Use a separate list to preserve order.",
+            "Append only the first time you encounter each value.",
+          ],
+          solution:
+            "nums = list(map(int, input().split()))\nseen = set()\nout = []\nfor x in nums:\n    if x not in seen:\n        seen.add(x)\n        out.append(x)\nprint(*out)",
+          tests: [
+            ["4 2 4 1 2", "4 2 1"],
+            ["1 1 1", "1"],
+            ["3 2 1", "3 2 1"],
+          ],
+        },
+        {
+          id: 72,
+          cat: "Lists",
+          title: "Chunk a list",
+          level: "Beginner",
+          time: "10 min",
+          prompt:
+            "Split a list into consecutive chunks of size k. The final chunk may contain fewer than k elements.",
+          input: "First line: integers. Second line: positive integer k.",
+          output:
+            "Print each chunk on its own line, values separated by spaces.",
+          examples: "Input: 1 2 3 4 5; k=2 → Output: 1 2 / 3 4 / 5",
+          hints: [
+            "Move through the list in steps of k.",
+            "A slice can select the next k values.",
+            "The final slice naturally may be shorter.",
+          ],
+          solution:
+            "nums = list(map(int, input().split()))\nk = int(input())\nfor i in range(0, len(nums), k):\n    print(*nums[i:i + k])",
+          tests: [
+            ["1 2 3 4 5\n2", "1 2\n3 4\n5"],
+            ["1 2 3\n1", "1\n2\n3"],
+            ["4 5\n3", "4 5"],
+          ],
+        },
+        {
+          id: 73,
+          cat: "Dictionaries",
+          title: "Invert a dictionary",
+          level: "Intermediate",
+          time: "13 min",
+          prompt:
+            "Given space-separated key:value pairs with unique values, reverse the mapping so each value maps to its original key. Print pairs sorted by the new key.",
+          input: "One line of key:value pairs.",
+          output: "Print value:key pairs, one per line, sorted by value.",
+          examples: "Input: a:1 b:2 c:3 → Output: 1:a / 2:b / 3:c",
+          hints: [
+            "Each pair has a key and a value separated by a colon.",
+            "Swap the two parts when storing the new mapping.",
+            "Sort by the new key before printing.",
+          ],
+          solution:
+            "pairs = input().split()\nrev = {}\nfor pair in pairs:\n    key, value = pair.split(':')\n    rev[value] = key\nfor value in sorted(rev):\n    print(f'{value}:{rev[value]}')",
+          tests: [
+            ["a:1 b:2 c:3", "1:a\n2:b\n3:c"],
+            ["x:z y:a", "a:y\nz:x"],
+          ],
+        },
+        {
+          id: 74,
+          cat: "Problem solving",
+          title: "Validate Sudoku row",
+          level: "Intermediate",
+          time: "14 min",
+          prompt:
+            "A Sudoku row is valid if it contains the digits 1 through 9 exactly once. Given nine space-separated values, check the row.",
+          input: "One line of nine integers.",
+          output: "Print Valid or Invalid.",
+          examples: "Input: 1 2 3 4 5 6 7 8 9 → Output: Valid",
+          hints: [
+            "A valid row has exactly nine entries.",
+            "Every value must be between 1 and 9.",
+            "No digit can repeat; compare the set and list lengths.",
+          ],
+          solution:
+            "nums = list(map(int, input().split()))\nprint('Valid' if len(nums) == 9 and set(nums) == set(range(1, 10)) else 'Invalid')",
+          tests: [
+            ["1 2 3 4 5 6 7 8 9", "Valid"],
+            ["1 2 3 4 5 6 7 8 8", "Invalid"],
+            ["0 1 2 3 4 5 6 7 8", "Invalid"],
+          ],
+        },
+        {
+          id: 75,
+          cat: "Algorithms",
+          title: "Selection sort",
+          level: "Intermediate",
+          time: "18 min",
+          prompt:
+            "Sort a list of integers in ascending order using selection sort. Do not call sort() or sorted().",
+          input: "One line of space-separated integers.",
+          output: "Print the sorted list.",
+          examples: "Input: 64 25 12 22 11 → Output: 11 12 22 25 64",
+          hints: [
+            "At each position, find the smallest value in the unsorted suffix.",
+            "Swap that value into the current position.",
+            "The sorted prefix grows by one position per pass.",
+          ],
+          solution:
+            "a = list(map(int, input().split()))\nfor i in range(len(a)):\n    smallest = i\n    for j in range(i + 1, len(a)):\n        if a[j] < a[smallest]:\n            smallest = j\n    a[i], a[smallest] = a[smallest], a[i]\nprint(*a)",
+          tests: [
+            ["64 25 12 22 11", "11 12 22 25 64"],
+            ["3 1 2", "1 2 3"],
+            ["5", "5"],
+          ],
+        },
+        {
+          id: 76,
+          cat: "Algorithms",
+          title: "Insertion sort",
+          level: "Intermediate",
+          time: "18 min",
+          prompt:
+            "Sort a list in ascending order using insertion sort. Do not call sort() or sorted().",
+          input: "One line of space-separated integers.",
+          output: "Print the sorted list.",
+          examples: "Input: 5 2 4 6 1 3 → Output: 1 2 3 4 5 6",
+          hints: [
+            "Treat the first element as an already sorted section.",
+            "Take the next value and move larger sorted values one position right.",
+            "Insert the selected value into the gap.",
+          ],
+          solution:
+            "a = list(map(int, input().split()))\nfor i in range(1, len(a)):\n    key = a[i]\n    j = i - 1\n    while j >= 0 and a[j] > key:\n        a[j + 1] = a[j]\n        j -= 1\n    a[j + 1] = key\nprint(*a)",
+          tests: [
+            ["5 2 4 6 1 3", "1 2 3 4 5 6"],
+            ["3 2 1", "1 2 3"],
+            ["1 1 0", "0 1 1"],
+          ],
+        },
+        {
+          id: 77,
+          cat: "Algorithms",
+          title: "Merge intervals",
+          level: "Advanced",
+          time: "25 min",
+          prompt:
+            "Given intervals as start,end pairs, merge all overlapping intervals. Intervals that only touch at an endpoint are considered overlapping.",
+          input: "First line: number of intervals n. Next n lines: start end.",
+          output: "Print merged intervals, one per line, sorted by start.",
+          examples: "Input: 3 / 1 3 / 2 6 / 8 10 → Output: 1 6 / 8 10",
+          hints: [
+            "Sort intervals by their starting point first.",
+            "Compare the next interval's start with the end of the current merged interval.",
+            "If they overlap or touch, extend the current end; otherwise save it and start a new interval.",
+          ],
+          solution:
+            "n = int(input())\nintervals = [tuple(map(int, input().split())) for _ in range(n)]\nintervals.sort()\nmerged = []\nfor start, end in intervals:\n    if not merged or start > merged[-1][1]:\n        merged.append([start, end])\n    else:\n        merged[-1][1] = max(merged[-1][1], end)\nfor start, end in merged:\n    print(start, end)",
+          tests: [
+            ["3\n1 3\n2 6\n8 10", "1 6\n8 10"],
+            ["2\n1 4\n4 5", "1 5"],
+            ["1\n2 3", "2 3"],
+          ],
+        },
+        {
+          id: 78,
+          cat: "Problem solving",
+          title: "Queue using two stacks",
+          level: "Advanced",
+          time: "25 min",
+          prompt:
+            "Process commands for a queue using two stacks. Commands are ENQUEUE x, DEQUEUE, and FRONT. DEQUEUE or FRONT on an empty queue prints EMPTY.",
+          input: "First line: number of commands. Next lines: commands.",
+          output: "Print a line for each DEQUEUE and FRONT command.",
+          examples:
+            "Input: 5 / ENQUEUE 4 / ENQUEUE 7 / FRONT / DEQUEUE / FRONT → Output: 4 / 4 / 7",
+          hints: [
+            "One stack receives new values; another serves the oldest value.",
+            "Only transfer values when the output stack is empty.",
+            "This reversal makes the oldest inserted value available at the top.",
+          ],
+          solution:
+            "n = int(input())\nin_stack, out_stack = [], []\nfor _ in range(n):\n    parts = input().split()\n    cmd = parts[0]\n    if cmd == 'ENQUEUE':\n        in_stack.append(int(parts[1]))\n    else:\n        if not out_stack:\n            while in_stack:\n                out_stack.append(in_stack.pop())\n        if cmd == 'DEQUEUE':\n            print(out_stack.pop() if out_stack else 'EMPTY')\n        elif cmd == 'FRONT':\n            print(out_stack[-1] if out_stack else 'EMPTY')",
+          tests: [
+            ["5\nENQUEUE 4\nENQUEUE 7\nFRONT\nDEQUEUE\nFRONT", "4\n4\n7"],
+            ["2\nDEQUEUE\nFRONT", "EMPTY\nEMPTY"],
+          ],
+        },
+        {
+          id: 79,
+          cat: "Problem solving",
+          title: "Find duplicate number",
+          level: "Intermediate",
+          time: "15 min",
+          prompt:
+            "A list of n+1 integers contains values from 1 to n, with exactly one value repeated one or more times. Find the repeated value. Do not modify the list.",
+          input: "One line of space-separated integers.",
+          output: "Print the repeated value.",
+          examples: "Input: 1 3 4 2 2 → Output: 2",
+          hints: [
+            "A set can detect the first value seen for a second time.",
+            "Scan in the given order and stop at the first repeated value.",
+            "The problem guarantees that a duplicate exists.",
+          ],
+          solution:
+            "nums = list(map(int, input().split()))\nseen = set()\nfor x in nums:\n    if x in seen:\n        print(x)\n        break\n    seen.add(x)",
+          tests: [
+            ["1 3 4 2 2", "2"],
+            ["3 1 3 4 2", "3"],
+            ["1 1", "1"],
+          ],
+        },
+        {
+          id: 80,
+          cat: "Problem solving",
+          title: "Minimum number of coins",
+          level: "Intermediate",
+          time: "16 min",
+          prompt:
+            "Given coin denominations 1, 5, 10, and 25, find the minimum number of coins needed to make amount n. You may use each denomination any number of times.",
+          input: "One non-negative integer amount n.",
+          output: "Print the minimum coin count.",
+          examples: "Input: 41 → Output: 4",
+          hints: [
+            "Use the largest denomination that does not exceed the remaining amount.",
+            "Subtract its value and repeat.",
+            "Because denominations are 1, 5, 10 and 25, the greedy choice gives an optimal result.",
+          ],
+          solution:
+            "n = int(input())\ncount = 0\nfor coin in [25, 10, 5, 1]:\n    count += n // coin\n    n %= coin\nprint(count)",
+          tests: [
+            ["41", "4"],
+            ["0", "0"],
+            ["30", "2"],
+            ["6", "2"],
+          ],
+        },
+      ];
+      let selected = questions[0],
+        levelFilter = "All",
+        hintsUsed = 0,
+        solved = new Set(JSON.parse(localStorage.getItem("ll_solved") || "[]"));
+      let hintsUsedFor = 0,
+        pythonWorker = null,
+        pythonReady = null,
+        pendingRuns = new Map(),
+        runCounter = 0;
+      const $ = (id) => document.getElementById(id);
+
+      function renderList() {
+        let q = questions.filter(
+          (x) =>
+            (levelFilter === "All" || x.level === levelFilter) &&
+            (x.title + " " + x.cat)
+              .toLowerCase()
+              .includes($("search").value.toLowerCase()),
+        );
+        $("shownCount").textContent = q.length + " tasks";
+        $("questionList").innerHTML = "";
+        let last = "";
+        q.forEach((x) => {
+          if (x.cat !== last) {
+            last = x.cat;
+            let h = document.createElement("div");
+            h.className = "cat";
+            h.textContent = last.toUpperCase();
+            $("questionList").append(h);
+          }
+          let d = document.createElement("div");
+          d.className =
+            "qitem" +
+            (selected.id === x.id ? " active" : "") +
+            (solved.has(x.id) ? " done" : "");
+          d.innerHTML =
+            "<span>" +
+            String(x.id).padStart(2, "0") +
+            ". " +
+            x.title +
+            '</span><span class="level">' +
+            x.level +
+            "</span>";
+          d.onclick = () => selectQuestion(x);
+          $("questionList").append(d);
+        });
+      }
+      function selectQuestion(q) {
+        selected = q;
+        hintsUsedFor = 0;
+        renderList();
+        renderBrief();
+        $("understand").value = "";
+        $("plan").value = "";
+        $("edge").value = "";
+        if (typeof resetTutorForChallenge === "function")
+          resetTutorForChallenge();
+        $("code").value =
+          "# " +
+          q.title +
+          "\n# Read the problem, then write your solution.\n\n";
+        $("customInput").value = "";
+        $("output").className = "output";
+        $("output").textContent =
+          "Ready when you are. Run your code to test it against the challenge cases.";
+      }
+      function renderBrief() {
+        let q = selected;
+        $("difficulty").textContent = q.level.toUpperCase();
+        $("brief").innerHTML =
+          `<div class="crumb">${q.cat.toUpperCase()} / CHALLENGE ${String(q.id).padStart(2, "0")}</div><h2>${q.title}</h2><p class="desc">${q.prompt}</p><div class="tagrow"><span class="tag">${q.level}</span><span class="tag">◷ ${q.time}</span><span class="tag">Python 3</span></div><div class="section"><h3>INPUT</h3><p class="desc">${q.input}</p><h3 style="margin-top:14px">EXPECTED OUTPUT</h3><p class="desc">${q.output}</p></div><div class="section"><h3>EXAMPLES</h3><pre class="output">${q.examples}</pre></div><div class="section"><h3>PROGRESSIVE HINTS <span class="muted">· reveal one at a time</span></h3><div id="hints"></div><div class="progress"><i id="hintProgress" style="width:0%"></i></div></div><div class="section"><h3>YOUR PROGRESS</h3><p class="desc">${solved.has(q.id) ? "✓ You have solved this challenge. Try another one or revisit it to improve your approach." : "Not solved yet. Take your time and test edge cases."}</p></div><div class="section" id="solutionArea"></div>`;
+      }
+      function hint() {
+        let box = $("hints");
+        if (hintsUsedFor >= selected.hints.length) {
+          $("output").textContent =
+            "You have revealed all available hints. Try combining them into an algorithm.";
+          return;
+        }
+        let h = document.createElement("div");
+        h.className = "hintbox";
+        h.innerHTML =
+          "<strong>HINT " +
+          (hintsUsedFor + 1) +
+          "</strong><br>" +
+          selected.hints[hintsUsedFor];
+        box.append(h);
+        hintsUsedFor++;
+        $("hintProgress").style.width =
+          (hintsUsedFor / selected.hints.length) * 100 + "%";
+        $("streak").textContent = Number($("streak").textContent) + 1;
+      }
+      function showSolution() {
+        let area = $("solutionArea");
+        area.innerHTML =
+          '<h3>REFERENCE SOLUTION</h3><div class="solution"><p style="margin-top:0;color:#a8e8c9">Read this only after making a real attempt.</p><pre style="white-space:pre-wrap;color:#d7f5e7;font:12px/1.6 monospace"></pre></div>';
+        area.querySelector("pre").textContent = selected.solution;
+      }
+
+      /* Run Python in a separate worker: slow imports and infinite loops cannot freeze the page. */
+      function ensurePythonWorker() {
+        if (pythonWorker && pythonReady) return pythonReady;
+        $("pyStatus").textContent = "Python runtime: starting in background…";
+        const worker = new Worker("./python-worker.js");
+        pythonWorker = worker;
+        pythonReady = new Promise((resolve, reject) => {
+          let settled = false;
+          const initTimer = setTimeout(() => {
+            if (!settled) {
+              settled = true;
+              reject(
+                new Error(
+                  "Python took too long to start. Check your connection and retry.",
+                ),
+              );
+            }
+          }, 60000);
+          worker.onmessage = (event) => {
+            const data = event.data;
+            if (data.type === "ready" && !settled) {
+              settled = true;
+              clearTimeout(initTimer);
+              $("pyStatus").textContent = "Python runtime: ready";
+              resolve();
+            } else if (data.type === "init-error" && !settled) {
+              settled = true;
+              clearTimeout(initTimer);
+              reject(new Error(data.error));
+            } else if (data.type === "result") {
+              const pending = pendingRuns.get(data.id);
+              if (pending) {
+                clearTimeout(pending.timer);
+                pendingRuns.delete(data.id);
+                pending.resolve(data);
+              }
+            }
+          };
+          worker.onerror = (event) => {
+            if (!settled) {
+              settled = true;
+              clearTimeout(initTimer);
+              reject(
+                new Error(event.message || "Python worker failed to start."),
+              );
+            }
+            for (const [id, p] of pendingRuns) {
+              clearTimeout(p.timer);
+              p.reject(new Error("Python worker stopped unexpectedly."));
+              pendingRuns.delete(id);
+            }
+          };
+        });
+        worker.postMessage({ type: "init" });
+        pythonReady.catch((error) => {
+          $("pyStatus").textContent = "Python runtime: unavailable";
+          try {
+            worker.terminate();
+          } catch (_) {}
+          pythonWorker = null;
+          pythonReady = null;
+        });
+        return pythonReady;
+      }
+      async function executePython(code, input, timeoutMs = 7000) {
+        await ensurePythonWorker();
+        const id = ++runCounter;
+        return await new Promise((resolve, reject) => {
+          const timer = setTimeout(() => {
+            pendingRuns.delete(id);
+            try {
+              pythonWorker.terminate();
+            } catch (_) {}
+            pythonWorker = null;
+            pythonReady = null;
+            $("pyStatus").textContent =
+              "Python runtime: restarting after timeout";
+            reject(
+              new Error(
+                "TIME_LIMIT: Your code ran for more than 7 seconds. Check for an infinite loop or a loop that never updates its variable.",
+              ),
+            );
+          }, timeoutMs);
+          pendingRuns.set(id, { resolve, reject, timer });
+          pythonWorker.postMessage({ type: "run", id, code, input });
+        });
+      }
+      function explainError(error) {
+        const e = String(error);
+        if (e.includes("SyntaxError"))
+          return "Syntax error: check brackets, quotation marks, colons, and the spelling of Python keywords.";
+        if (e.includes("IndentationError") || e.includes("TabError"))
+          return "Indentation error: align the code blocks consistently. Use 4 spaces inside loops, functions, and conditions.";
+        if (e.includes("NameError"))
+          return "Name error: a variable or function may be misspelled, or used before it is defined.";
+        if (e.includes("TypeError"))
+          return "Type error: check whether you are combining compatible data types. input() returns text unless converted.";
+        if (e.includes("ValueError"))
+          return "Value error: a conversion or operation received a value in an unexpected format.";
+        if (e.includes("ZeroDivisionError"))
+          return "Zero division: check whether the denominator can become zero before dividing.";
+        if (e.includes("IndexError"))
+          return "Index error: check list positions and loop boundaries. The last valid index is len(list) - 1.";
+        if (e.includes("EOFError"))
+          return "Input error: your code requested more input lines than this test provides.";
+        if (e.includes("TIME_LIMIT"))
+          return "Execution time limit reached. Check that every while loop can eventually stop.";
+        return "Read the traceback below. The final line usually names the error and points to the failing line.";
+      }
+      function cleanOutput(s) {
+        return String(s || "")
+          .replace(/\r/g, "")
+          .replace(/\n+$/, "");
+      }
+      async function runCode() {
+        const out = $("output"),
+          code = $("code").value;
+        out.className = "output";
+        out.textContent = "Starting Python and checking test cases…";
+        $("runBtn").disabled = true;
+        $("customRunBtn").disabled = true;
+        try {
+          await ensurePythonWorker();
+          let passed = 0,
+            logs = [];
+          for (let i = 0; i < selected.tests.length; i++) {
+            const [input, expected] = selected.tests[i];
+            try {
+              const result = await executePython(code, input);
+              if (result.error) {
+                logs.push(
+                  "✗ ERROR | Test " +
+                    (i + 1) +
+                    "\\n" +
+                    explainError(result.error) +
+                    "\\n" +
+                    result.error,
+                );
+                break;
+              }
+              const actual = cleanOutput(result.output);
+              const ok = actual === cleanOutput(expected);
+              if (ok) passed++;
+              logs.push(
+                (ok ? "✓ PASS" : "✗ FAIL") +
+                  " | Test " +
+                  (i + 1) +
+                  "\\nInput: " +
+                  JSON.stringify(input) +
+                  "\\nExpected: " +
+                  JSON.stringify(expected) +
+                  "\\nYour output: " +
+                  JSON.stringify(actual) +
+                  (result.stderr ? "\\nWarnings: " + result.stderr : ""),
+              );
+            } catch (error) {
+              logs.push("✗ " + String(error).replace(/^Error: /, ""));
+              break;
+            }
+          }
+          if (passed === selected.tests.length) {
+            solved.add(selected.id);
+            localStorage.setItem("ll_solved", JSON.stringify([...solved]));
+            out.className = "output good";
+            out.textContent =
+              "ALL TESTS PASSED — challenge solved!\\n\\n" +
+              logs.join("\\n\\n");
+            renderList();
+            renderBrief();
+          } else {
+            out.className = "output bad";
+            out.textContent =
+              passed +
+              " / " +
+              selected.tests.length +
+              " tests passed. Read the first failing test and improve your logic.\\n\\n" +
+              logs.join("\\n\\n");
+          }
+        } catch (error) {
+          out.className = "output bad";
+          out.textContent =
+            "Python could not start. Check that python-worker.js is in the same folder as index.html, that you opened LogicLab through http://localhost:3000, and that your internet connection allows the Pyodide CDN.\\n\\n" +
+            String(error);
+        } finally {
+          $("runBtn").disabled = false;
+          $("customRunBtn").disabled = false;
+          $("solvedCount").textContent = solved.size;
+          $("accuracy").textContent = solved.size
+            ? Math.round((solved.size / questions.length) * 100) + "%"
+            : "—";
+        }
+      }
+      async function runCustom() {
+        const out = $("output"),
+          code = $("code").value,
+          input = $("customInput").value;
+        out.className = "output";
+        out.textContent = "Running your custom input…";
+        $("runBtn").disabled = true;
+        $("customRunBtn").disabled = true;
+        try {
+          const result = await executePython(code, input);
+          if (result.error) {
+            out.className = "output bad";
+            out.textContent =
+              explainError(result.error) + "\\n\\n" + result.error;
+          } else {
+            out.className = "output good";
+            out.textContent =
+              "YOUR PROGRAM OUTPUT\\n\\n" +
+              (cleanOutput(result.output) || "(No output printed)") +
+              (result.stderr ? "\\n\\nWarnings:\\n" + result.stderr : "");
+          }
+        } catch (error) {
+          out.className = "output bad";
+          out.textContent = explainError(error) + "\\n\\n" + String(error);
+        } finally {
+          $("runBtn").disabled = false;
+          $("customRunBtn").disabled = false;
+        }
+      }
+      $("filters").onclick = (e) => {
+        if (e.target.dataset.level) {
+          levelFilter = e.target.dataset.level;
+          document
+            .querySelectorAll("#filters button")
+            .forEach((b) => b.classList.toggle("active", b === e.target));
+          renderList();
+        }
+      };
+      $("search").oninput = renderList;
+      $("hintBtn").onclick = hint;
+      $("solutionBtn").onclick = showSolution;
+      $("runBtn").onclick = runCode;
+      $("customRunBtn").onclick = runCustom;
+      $("resetBtn").onclick = () => {
+        $("code").value = "# " + selected.title + "\\n\\n";
+        $("output").textContent = "Editor reset.";
+      };
+      $("clearBtn").onclick = () =>
+        ($("output").textContent = "Output cleared.");
+      renderList();
+      renderBrief();
+      $("solvedCount").textContent = solved.size;
+      $("totalCount").textContent = questions.length;
+      $("accuracy").textContent = solved.size
+        ? Math.round((solved.size / questions.length) * 100) + "%"
+        : "—";
+      $("pyStatus").textContent = "Python runtime: loads on first run";
+
+      // OpenAI tutor client. The API key is never sent to the browser.
+      const tutorHistory = [];
+      function tutorMessage(role, text) {
+        const node = document.createElement("div");
+        node.className = "ai-msg " + (role === "user" ? "user" : "assistant");
+        node.textContent = text;
+        $("aiChat").append(node);
+        $("aiChat").scrollTop = $("aiChat").scrollHeight;
+      }
+      function resetTutorForChallenge() {
+        tutorHistory.length = 0;
+        $("aiChat").innerHTML = "";
+        tutorMessage(
+          "assistant",
+          "New challenge selected. Tell me what you have tried, or choose a tutor action below.",
+        );
+        $("aiCurrentChallenge").textContent = selected.title;
+      }
+      function tutorPrompt(kind) {
+        if (kind === "hint")
+          return "Give me one small hint for the current problem. Do not reveal the complete solution.";
+        if (kind === "debug")
+          return "Debug my current code. Identify the most important issue, explain why it happens, and suggest the smallest fix without rewriting the whole program.";
+        if (kind === "review")
+          return "Review my approach and code. Check correctness, edge cases, and readability. Start with what is wrong or missing; do not give a full replacement solution.";
+        return $("aiQuestion").value.trim();
+      }
+      async function askTutor(kind = "question") {
+        const question = tutorPrompt(kind);
+        if (!question) {
+          $("aiQuestion").focus();
+          return;
+        }
+        const code = $("code").value;
+        const output = $("output").textContent || "No program output yet.";
+        const payload = {
+          question,
+          mode: $("aiMode").value,
+          challenge: {
+            title: selected.title,
+            category: selected.cat,
+            difficulty: selected.level,
+            prompt: selected.prompt,
+            input: selected.input,
+            expectedOutput: selected.output,
+            examples: selected.examples,
+            hints: selected.hints,
+          },
+          code,
+          latestOutput: output.slice(0, 5000),
+          thinking: {
+            understanding: $("understand").value,
+            plan: $("plan").value,
+            edgeCases: $("edge").value,
+          },
+          history: tutorHistory.slice(-10),
+        };
+        tutorMessage(
+          "user",
+          kind === "question"
+            ? question
+            : kind === "hint"
+              ? "Give me a hint."
+              : kind === "debug"
+                ? "Please debug my code."
+                : "Review my logic.",
+        );
+        if (kind === "question") $("aiQuestion").value = "";
+        const pending = document.createElement("div");
+        pending.className = "ai-msg assistant";
+        pending.textContent = "Thinking through your problem…";
+        $("aiChat").append(pending);
+        $("aiChat").scrollTop = $("aiChat").scrollHeight;
+        ["aiSend", "aiHint", "aiDebug", "aiReview"].forEach(
+          (id) => ($(id).disabled = true),
+        );
+        try {
+          const response = await fetch("/api/tutor", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok)
+            throw new Error(
+              data.error || "Tutor request failed (" + response.status + ").",
+            );
+          const answer = String(
+            data.answer || "The tutor returned an empty response.",
+          );
+          pending.textContent = answer;
+          tutorHistory.push(
+            { role: "user", content: question },
+            { role: "assistant", content: answer },
+          );
+          if (tutorHistory.length > 12)
+            tutorHistory.splice(0, tutorHistory.length - 12);
+        } catch (error) {
+          pending.textContent =
+            "Could not reach the AI tutor. " +
+            String(error.message || error) +
+            "\n\nMake sure the LogicLab server is running and your OPENAI_API_KEY is configured. If you opened index.html directly as a file, instead start the server and visit http://localhost:3000.";
+        } finally {
+          ["aiSend", "aiHint", "aiDebug", "aiReview"].forEach(
+            (id) => ($(id).disabled = false),
+          );
+          $("aiChat").scrollTop = $("aiChat").scrollHeight;
+        }
+      }
+      $("aiSend").onclick = () => askTutor("question");
+      $("aiHint").onclick = () => askTutor("hint");
+      $("aiDebug").onclick = () => askTutor("debug");
+      $("aiReview").onclick = () => askTutor("review");
+      $("aiClear").onclick = () => resetTutorForChallenge();
+      $("aiQuestion").addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && !e.shiftKey) {
+          e.preventDefault();
+          askTutor("question");
+        }
+      });
+      $("aiCurrentChallenge").textContent = selected.title;
+    </script>
+  </body>
+</html>
